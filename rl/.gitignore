@@ -1,0 +1,40 @@
+# Local training data; keep source/configuration outside this directory.
+/data/
+
+# Generated training outputs (including source/config snapshots inside runs)
+runs/
+outputs/
+checkpoints/
+exports/
+tensorboard/
+wandb/
+
+# Model weights, exported policies, trajectories, and rollout videos
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx.data
+*.npz
+*.npy
+*.mp4
+*.webm
+!tasks/supermimic/motion_reference/**/*.npz
+!tasks/supermimic/motion_reference/**/*.mp4
+
+# TensorBoard events and generated evaluation/export metadata
+events.out.tfevents.*
+*.evaluation.json
+*.audit.json
+evaluation_nominal.json
+evaluation_randomized.json
+policy_contract.json
+checkpoint_export.json
+
+# Disposable runtime logs and editor scratch files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~

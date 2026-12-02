@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mass & inertia uniformly scaled by x1.06537109 (+70.00 g screws/hardware: 1070.81 g -> 1140.81 g) -->
+<robot name="MOZI-V1.0-1119-1801.SLDASM">
+  <link name="body_imu">
+    <inertial>
+      <origin xyz="0.0283591649794295 0.0139343451539382 -0.0155514931431604" rpy="0 0 0" />
+      <mass value="0.51599357386" />
+      <inertia ixx="0.000530653906739" ixy="-5.31508011596e-08" ixz="6.56273220395e-06" iyy="0.000321970038433" iyz="2.94925466706e-07" izz="0.000319476027209" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/body_imu.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/body_imu.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_hip_pitch">
+    <inertial>
+      <origin xyz="0.00146306779261018 -0.0162994044933429 -0.00229914633092831" rpy="0 0 0" />
+      <mass value="0.0344804941391" />
+      <inertia ixx="5.49526377027e-06" ixy="3.44496063428e-08" ixz="-2.61184478698e-08" iyy="5.02414752577e-06" iyz="3.49337404218e-08" izz="2.24744072636e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_hip_pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_hip_pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hip_pitch" type="revolute">
+    <origin xyz="0.02452 -0.014485 -0.087202" rpy="0 0 0" />
+    <parent link="body_imu" />
+    <child link="right_hip_pitch" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.571" upper="1.571" effort="0" velocity="0" />
+  </joint>
+  <link name="rright_hip_roll">
+    <inertial>
+      <origin xyz="-0.0144999978163203 -1.70859264403411E-07 -0.0114769911805845" rpy="0 0 0" />
+      <mass value="0.00647234425512" />
+      <inertia ixx="7.78118157536e-07" ixy="-3.83354428628e-13" ixz="3.38079861832e-14" iyy="1.53369506494e-06" iyz="-1.96942444496e-11" izz="1.45910308265e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/rright_hip_roll.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/rright_hip_roll.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hip_roll" type="revolute">
+    <origin xyz="0.0145 -0.018 -0.0085" rpy="0 0 0" />
+    <parent link="right_hip_pitch" />
+    <child link="rright_hip_roll" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.745" upper="0.524" effort="0" velocity="0" />
+  </joint>
+  <link name="right_hip_yaw">
+    <inertial>
+      <origin xyz="0.00564436260675394 -0.000779277168794557 -0.0229658621642179" rpy="0 0 0" />
+      <mass value="0.059412700094" />
+      <inertia ixx="4.32410951851e-06" ixy="-1.15503112121e-08" ixz="3.95640100994e-07" iyy="8.11952155475e-06" iyz="2.35272473746e-08" izz="7.67711658611e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_hip_yaw.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_hip_yaw.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_hip_yaw" type="revolute">
+    <origin xyz="-0.0145 0 -0.0225" rpy="0 0 0" />
+    <parent link="rright_hip_roll" />
+    <child link="right_hip_yaw" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.571" upper="1.571" effort="0" velocity="0" />
+  </joint>
+  <link name="right_knee">
+    <inertial>
+      <origin xyz="0.0022267705476422 0.0145084797553022 -0.0246514914922396" rpy="0 0 0" />
+      <mass value="0.0136312577605" />
+      <inertia ixx="6.98570066812e-06" ixy="-1.57482004772e-09" ixz="-4.27326104992e-07" iyy="5.12141556964e-06" iyz="-2.53267901213e-09" izz="3.6004311076e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_knee.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_knee.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_knee" type="revolute">
+    <origin xyz="0 -0.0145 -0.0385" rpy="0 0 0" />
+    <parent link="right_hip_yaw" />
+    <child link="right_knee" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="2.269" effort="0" velocity="0" />
+  </joint>
+  <link name="right_ankle_pitch">
+    <inertial>
+      <origin xyz="0.000306140855368842 0.012930531285732 0.00561414189114173" rpy="0 0 0" />
+      <mass value="0.0340107243446" />
+      <inertia ixx="3.9923340072e-06" ixy="-1.09339962886e-08" ixz="-2.02167134051e-08" iyy="4.19160607377e-06" iyz="1.61876925799e-08" izz="1.50315080749e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_ankle_pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_ankle_pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_ankle_pitch" type="revolute">
+    <origin xyz="0 0 -0.06" rpy="0 0 0" />
+    <parent link="right_knee" />
+    <child link="right_ankle_pitch" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.873" upper="0.873" effort="0" velocity="0" />
+  </joint>
+  <link name="right_ankle_roll">
+    <inertial>
+      <origin xyz="0.00325938513874413 -5.84490780863867E-06 -0.0117429024012771" rpy="0 0 0" />
+      <mass value="0.0524542979565" />
+      <inertia ixx="1.19691601915e-05" ixy="-3.86056232455e-10" ixz="8.37635501423e-07" iyy="2.21568982278e-05" iyz="1.81156208947e-09" izz="2.44492909459e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_ankle_roll.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_ankle_roll.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_ankle_roll" type="revolute">
+    <origin xyz="-0.017 0.0145 7.5E-05" rpy="0 0 0" />
+    <parent link="right_ankle_pitch" />
+    <child link="right_ankle_roll" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.524" upper="0.524" effort="0" velocity="0" />
+  </joint>
+  <link name="left_hip_pitch">
+    <inertial>
+      <origin xyz="0.00146306757676062 0.0163152336836596 -0.00229914620133853" rpy="0 0 0" />
+      <mass value="0.0344804933253" />
+      <inertia ixx="5.4952637525e-06" ixy="-3.37672253612e-08" ixz="-2.61184516279e-08" iyy="5.02414750456e-06" iyz="-3.17091563377e-08" izz="2.24744070669e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_hip_pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_hip_pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hip_pitch" type="revolute">
+    <origin xyz="0.02452 0.042515 -0.087202" rpy="0 0 0" />
+    <parent link="body_imu" />
+    <child link="left_hip_pitch" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.571" upper="1.571" effort="0" velocity="0" />
+  </joint>
+  <link name="left_hip_roll">
+    <inertial>
+      <origin xyz="-0.0144999978252605 -1.70869028037757E-07 -0.0114769911805841" rpy="0 0 0" />
+      <mass value="0.00647234425512" />
+      <inertia ixx="7.78118157536e-07" ixy="-3.83354431361e-13" ixz="3.36644111216e-14" iyy="1.53369506494e-06" iyz="-1.96943526758e-11" izz="1.45910308265e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_hip_roll.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_hip_roll.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hip_roll" type="revolute">
+    <origin xyz="0.0145 0.018 -0.0085" rpy="0 0 0" />
+    <parent link="left_hip_pitch" />
+    <child link="left_hip_roll" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.524" upper="1.745" effort="0" velocity="0" />
+  </joint>
+  <link name="left_hip_yaw">
+    <inertial>
+      <origin xyz="0.00564436263288881 0.000720874873341826 -0.0229566755001163" rpy="0 0 0" />
+      <mass value="0.0594126996698" />
+      <inertia ixx="4.32410951761e-06" ixy="-2.46997459153e-08" ixz="3.98864665863e-07" iyy="8.11952155435e-06" iyz="2.35272472674e-08" izz="7.6771165859e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_hip_yaw.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_hip_yaw.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hip_yaw" type="revolute">
+    <origin xyz="-0.0145 0 -0.0225" rpy="0 0 0" />
+    <parent link="left_hip_roll" />
+    <child link="left_hip_yaw" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.571" upper="1.571" effort="0" velocity="0" />
+  </joint>
+  <link name="left_knee">
+    <inertial>
+      <origin xyz="0.00222677076237954 -0.0144915204580431 -0.0246514914706465" rpy="0 0 0" />
+      <mass value="0.0136312575196" />
+      <inertia ixx="6.9857006321e-06" ixy="-1.57485779141e-09" ixz="-4.27326101514e-07" iyy="5.12141553298e-06" iyz="-2.53268189596e-09" izz="3.60043103233e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_knee.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_knee.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_knee" type="revolute">
+    <origin xyz="0 0.0145 -0.0385" rpy="0 0 0" />
+    <parent link="left_hip_yaw" />
+    <child link="left_knee" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="2.269" effort="0" velocity="0" />
+  </joint>
+  <link name="left_ankle_pitch">
+    <inertial>
+      <origin xyz="0.000290092996405589 -0.0129486521410949 0.00559318037439804" rpy="0 0 0" />
+      <mass value="0.0340107243446" />
+      <inertia ixx="3.9923340072e-06" ixy="1.02516042326e-08" ixz="-2.34412836915e-08" iyy="4.19160607377e-06" iyz="-1.61877001864e-08" izz="1.50315080749e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_ankle_pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_ankle_pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_ankle_pitch" type="revolute">
+    <origin xyz="0 0 -0.06" rpy="0 0 0" />
+    <parent link="left_knee" />
+    <child link="left_ankle_pitch" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.873" upper="0.873" effort="0" velocity="0" />
+  </joint>
+  <link name="left_ankle_roll">
+    <inertial>
+      <origin xyz="0.00325938510321766 -5.84491043298385E-06 -0.0117429023126071" rpy="0 0 0" />
+      <mass value="0.0524542984331" />
+      <inertia ixx="1.1969160192e-05" ixy="-3.86056352765e-10" ixz="8.37635502293e-07" iyy="2.2156898228e-05" iyz="1.81156764141e-09" izz="2.44492909469e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_ankle_roll.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_ankle_roll.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_ankle_roll" type="revolute">
+    <origin xyz="-0.017 -0.0145 0" rpy="0 0 0" />
+    <parent link="left_ankle_pitch" />
+    <child link="left_ankle_roll" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.524" upper="0.524" effort="0" velocity="0" />
+  </joint>
+  <link name="right_shoulder_pitch">
+    <inertial>
+      <origin xyz="-5.435707439716E-10 -0.0111004900687555 -3.91957539329635E-05" rpy="0 0 0" />
+      <mass value="0.0109072209819" />
+      <inertia ixx="1.31163511019e-06" ixy="-2.37449635229e-14" ixz="2.99814100685e-13" iyy="2.24116046211e-06" iyz="5.235433733e-10" izz="1.76204030355e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_shoulder_pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_shoulder_pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_shoulder_pitch" type="revolute">
+    <origin xyz="0.02602 -0.041485 0.019798" rpy="0 0 0" />
+    <parent link="body_imu" />
+    <child link="right_shoulder_pitch" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.142" upper="1.571" effort="0" velocity="0" />
+  </joint>
+  <link name="right_shoulder_roll">
+    <inertial>
+      <origin xyz="-0.0128139202738482 2.61289878622506E-11 -0.0260000001927074" rpy="0 0 0" />
+      <mass value="0.0506251131124" />
+      <inertia ixx="5.73626828542e-06" ixy="1.02632803132e-16" ixz="-8.02619392889e-15" iyy="4.51603721858e-06" iyz="3.08817548236e-09" izz="2.50358548134e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_shoulder_roll.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_shoulder_roll.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_shoulder_roll" type="revolute">
+    <origin xyz="0.0145 -0.0242 0" rpy="0 0 0" />
+    <parent link="right_shoulder_pitch" />
+    <child link="right_shoulder_roll" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.142" upper="0" effort="0" velocity="0" />
+  </joint>
+  <link name="right_elbow">
+    <inertial>
+      <origin xyz="-0.0145 -8.6859E-05 -0.042009" rpy="0 0 0" />
+      <mass value="0.0259769434039" />
+      <inertia ixx="8.86665747337e-06" ixy="1.02760368947e-11" ixz="-1.93109164639e-13" iyy="9.53006405409e-06" iyz="2.48710882075e-08" izz="7.67844909137e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_elbow.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/right_elbow.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_elbow" type="revolute">
+    <origin xyz="0 0 -0.052" rpy="0 0 0" />
+    <parent link="right_shoulder_roll" />
+    <child link="right_elbow" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.571" upper="1.571" effort="0" velocity="0" />
+  </joint>
+  <link name="left_shoulder_pitch">
+    <inertial>
+      <origin xyz="5.43565636945686E-10 0.0111004900687552 -3.91957539362942E-05" rpy="0 0 0" />
+      <mass value="0.0109072209819" />
+      <inertia ixx="1.31163511019e-06" ixy="-2.37449580183e-14" ixz="-2.99814093648e-13" iyy="2.24116046211e-06" iyz="-5.23543373299e-10" izz="1.76204030355e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_shoulder_pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_shoulder_pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_shoulder_pitch" type="revolute">
+    <origin xyz="0.02602 0.069515 0.019798" rpy="0 0 0" />
+    <parent link="body_imu" />
+    <child link="left_shoulder_pitch" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.142" upper="1.571" effort="0" velocity="0" />
+  </joint>
+  <link name="left_shoulder_roll">
+    <inertial>
+      <origin xyz="-0.0128139203714457 2.37634356636818E-11 -0.0259999999999998" rpy="0 0 0" />
+      <mass value="0.0506251127062" />
+      <inertia ixx="5.73626828504e-06" ixy="4.07278714098e-21" ixz="-7.28473305899e-15" iyy="4.51603721838e-06" iyz="3.08817075007e-09" izz="2.50358548048e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_shoulder_roll.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_shoulder_roll.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_shoulder_roll" type="revolute">
+    <origin xyz="0.0145 0.0242 0" rpy="0 0 0" />
+    <parent link="left_shoulder_pitch" />
+    <child link="left_shoulder_roll" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="3.142" effort="0" velocity="0" />
+  </joint>
+  <link name="left_elbow">
+    <inertial>
+      <origin xyz="-0.0145 8.6858E-05 -0.042009" rpy="0 0 0" />
+      <mass value="0.0259769434039" />
+      <inertia ixx="8.86665747337e-06" ixy="9.99413970297e-12" ixz="7.03613685833e-13" iyy="9.53006405409e-06" iyz="-2.48710882075e-08" izz="7.67844909137e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_elbow.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/left_elbow.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_elbow" type="revolute">
+    <origin xyz="0 0 -0.052" rpy="0 0 0" />
+    <parent link="left_shoulder_roll" />
+    <child link="left_elbow" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.571" upper="1.571" effort="0" velocity="0" />
+  </joint>
+  <link name="head">
+    <inertial>
+      <origin xyz="0.0078581 8.3748E-06 0.020179" rpy="0 0 0" />
+      <mass value="0.0488738989728" />
+      <inertia ixx="7.97483532994e-06" ixy="3.67744794494e-10" ixz="7.49584448573e-07" iyy="9.43087800517e-06" iyz="6.08454739648e-10" izz="1.06601031743e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/head.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://MOZI-V1.0-1119-1801.SLDASM/meshes/head.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head" type="revolute">
+    <origin xyz="0.01452 0.014015 0.047798" rpy="0 0 0" />
+    <parent link="body_imu" />
+    <child link="head" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-0.785" upper="0.785" effort="0" velocity="0" />
+  </joint>
+</robot>

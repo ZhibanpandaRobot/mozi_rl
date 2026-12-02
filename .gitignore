@@ -1,0 +1,47 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Local dependencies and generated experiment artifacts
+.mocapdeps/
+.replaydeps/
+.testdeps/
+**/runs/
+**/outputs/
+**/checkpoints/
+**/exports/
+**/wandb/
+**/tensorboard/
+*.log
+MUJOCO_LOG.TXT
+
+# Generated machine-specific MJCF and training artifacts
+*.pt
+*.pth
+*.onnx
+*.npz
+*.bvh
+*.BVH
+/tools/retarget/out/
+*.mp4
+!docs/media/**/*.mp4
+!tools/sample_motion/*.mp4
+!tools/sample_motion/*.bvh
+!rl/tasks/supermimic/motion_reference/**/*.npz
+!rl/tasks/supermimic/motion_reference/**/*.mp4
+# Tracked examples remain available. Historical runs/checkpoints stay ignored unless explicitly force-added.
+rl/tasks/supermimic/motion_reference/*/*.report.json

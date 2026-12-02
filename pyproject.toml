@@ -1,0 +1,44 @@
+[project]
+name = "mozi-rl"
+version = "0.0.2"
+description = "Reinforcement and imitation learning for the mozi humanoid robot"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "onnxruntime>=1.26.0",
+    "placo>=0.9.23",
+    "pollen_bmi088_imu_library==1.0.0rc1",
+    "rustypot>=1.4.2",
+]
+
+[dependency-groups]
+sim = [
+    "better-actuator-models",
+    "mujoco>=3.8.1",
+]
+train = [
+    "gymnasium>=0.29.1",
+    "stable-baselines3>=2.3.2",
+    "mujoco>=3.8.1",
+    "onnx>=1.20.0",
+    "onnxruntime>=1.26.0",
+    "pytest>=8.3.0",
+]
+
+[tool.uv]
+override-dependencies = [
+    "numpy>=2.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["rl/core/tests", "rl/tasks/*/tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# Incremental baseline: catch syntax errors and undefined names without bulk-reformatting legacy files.
+select = ["E9", "F63", "F7", "F82"]

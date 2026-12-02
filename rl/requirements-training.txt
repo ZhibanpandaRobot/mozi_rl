@@ -1,0 +1,14 @@
+# Tested stack: Python 3.12, CUDA 12.8/driver supporting CUDA 13.
+# IMPORTANT: BAM here is the reference repository's vendor fork, not an
+# interchangeable PyPI wheel. See README.md before installing.
+torch==2.9.1
+mujoco==3.10.0
+mujoco-warp==3.8.1
+warp-lang==1.12.0
+mjlab==1.3.0
+rsl-rl-lib==5.0.1
+numpy>=2.2,<3
+onnx
+onnxruntime
+gymnasium
+pytest

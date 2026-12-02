@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use MOZI RL in your research or projects, please cite this repository and the relevant upstream works listed in THIRD_PARTY_NOTICES.md."
+title: "MOZI RL: Reinforcement and Imitation Learning for the MOZI Desktop Humanoid Robot"
+type: software
+license: MIT
+authors:
+  - name: "MOZI Contributors"
+keywords:
+  - humanoid-robot
+  - reinforcement-learning
+  - imitation-learning
+  - mujoco
+  - sim2real

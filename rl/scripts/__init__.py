@@ -1,0 +1,1 @@
+"""Mozi scripts package."""
