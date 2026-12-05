@@ -6,6 +6,7 @@ input to its friction API. Floating bases make joint and DOF indices differ.
 import mujoco
 import numpy as np
 from bam.mujoco import MujocoController
+from . import bam_hd1910m  # noqa: F401  registers the hd1910M actuator key
 
 
 class NativeBamController(MujocoController):

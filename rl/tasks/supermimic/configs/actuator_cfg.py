@@ -1,8 +1,8 @@
-"""Pure-Python BAM actuator & latency configuration for SuperMimic on MOZI V1.0.
+"""Pure-Python BAM actuator & latency configuration for SuperMimic on MOZI.
 
 Single active configuration: edit the field values on `ActuatorCfg` directly
 whenever you want to adjust servo Kp, battery voltage, or command delay range.
-Runtime `MoziSts3215Bam` lives in `rl/tasks/supermimic/actuator.py`.
+Runtime `MoziHd1910MBam` lives in `rl/tasks/supermimic/actuator.py`.
 """
 
 from __future__ import annotations
@@ -23,11 +23,11 @@ def min_action_history_len(delay_max_lag: int, decimation: int = DECIMATION) -> 
 
 @dataclass(frozen=True)
 class ActuatorCfg:
-    """BAM STS3215 (m6, D=0) actuator & command-delay configuration (edit directly)."""
+    """BAM HD1910M (m6, D=0) actuator & command-delay configuration (edit directly)."""
 
-    bam_json_rel_path: str = "bam/1910_hd1910A_sts3215.json"
+    bam_json_rel_path: str = "bam/hd1910M.json"
     # Base BAM firmware Kp; per-joint nominal gains scale relative to this.
-    # Real MOZI V1.0 (1.160 kg) RAM play P-only gains (EEPROM D=0 preserved -> zero derivative kick / brownout):
+    # Real-robot RAM play P-only gains (EEPROM D=0 preserved -> zero derivative kick / brownout):
     #   - hip_roll        : P=20 (suppresses single-leg roll lag & outward splay)
     #   - hip_pitch & knee: P=16 (rock-solid vertical/sagittal support, proven 0 bus drops)
     #   - ankle & hip_yaw : P=14 (compliant floor impact cushion & releases stance yaw stall)

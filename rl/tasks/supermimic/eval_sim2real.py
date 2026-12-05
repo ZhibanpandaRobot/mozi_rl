@@ -1,6 +1,6 @@
-"""Configurable Sim2Real stress-test gate for MOZI V1.0 SuperMimic ONNX policies.
+"""Configurable Sim2Real stress-test gate for MOZI SuperMimic ONNX policies.
 
-Tests any exported `policy.onnx` under exact real MOZI V1.0 hardware parameters
+Tests any exported `policy.onnx` under exact real MOZI hardware parameters
 (EEPROM legs P=12 -> BAM 12.4, arms+head P=5 -> BAM 5.0) and configurable
 deployment delay / fault profiles (auto-resolved from ONNX metadata or sibling
 `manifest.json`, or explicitly overridden via `--profile` / `--delay-ms`).
@@ -534,7 +534,7 @@ def run_stress_gate(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="MOZI V1.0 Configurable Sim2Real Stress Gate")
+    p = argparse.ArgumentParser(description="MOZI Configurable Sim2Real Stress Gate")
     p.add_argument(
         "--motion_name",
         "--motion-name",

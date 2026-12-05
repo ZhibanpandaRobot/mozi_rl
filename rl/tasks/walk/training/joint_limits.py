@@ -1,17 +1,17 @@
-"""moziv2 joint limits for walk training, derived from the walk joint contract.
+"""MOZI V1.1 joint limits for walk training, derived from the walk joint contract.
 
 SOFT = the joint range the policy may use (deg), taken from ``rl.tasks.walk.robot.SOFT_DEG``.
 HARD = the mechanical stops, ``robot.HARD_MARGIN_DEG`` outside the soft range on both ends.
 Left and right are mirror images: roll joints are negated, all other joints are identical.
 
-``"current"`` is accepted wherever a table name is expected and resolves to the moziv2 table.
+``"current"`` is accepted wherever a table name is expected and resolves to the MOZI V1.1 table.
 """
 
 import math
 
 from .. import robot
 
-TABLE = "moziv2"
+TABLE = "moziv1.1"
 SOFT_DEG = dict(robot.SOFT_DEG)
 HARD_DEG = {k: (lo - robot.HARD_MARGIN_DEG, hi + robot.HARD_MARGIN_DEG) for k, (lo, hi) in SOFT_DEG.items()}
 HARD_RAD = {k: (math.radians(lo), math.radians(hi)) for k, (lo, hi) in HARD_DEG.items()}
@@ -24,7 +24,7 @@ def robot_table():
 
 
 def resolve(table="current"):
-    """Map ``"current"`` to the moziv2 table name and reject unknown names."""
+    """Map ``"current"`` to the MOZI V1.1 table name and reject unknown names."""
     if table not in TABLES:
         raise ValueError(f"Unknown joint limit table {table!r}")
     return TABLE

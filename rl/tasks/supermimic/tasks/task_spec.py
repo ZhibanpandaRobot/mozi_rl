@@ -6,7 +6,7 @@ Ported and adapted from HybridRobotics/supermimic
 Local adaptations:
 - Compatible with `mjlab==1.3.0` `MotionLoader` (falls back to `body_*_w[:, 0]`
   when `root_*_w` aliases are absent).
-- Adds `mozi_velocity_task_cfg()` scaled for MOZI V1.0 (~0.35 m humanoid).
+- Adds `mozi_velocity_task_cfg()` scaled for MOZI (~0.35 m humanoid).
 """
 
 from __future__ import annotations
@@ -192,7 +192,7 @@ class VelocityTaskCfg:
 
 
 def mozi_velocity_task_cfg() -> VelocityTaskCfg:
-    """Velocity task ranges tailored to MOZI V1.0 (~0.35 m tall humanoid)."""
+    """Velocity task ranges tailored to MOZI (~0.35 m tall humanoid)."""
     return VelocityTaskCfg(
         lin_vel_x_range=(-0.35, 0.45),
         lin_vel_y_range=(-0.20, 0.20),

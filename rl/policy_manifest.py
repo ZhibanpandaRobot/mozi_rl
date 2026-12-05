@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 """Write portable policy descriptions alongside the original training contract."""
 
 from __future__ import annotations

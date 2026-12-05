@@ -1,10 +1,10 @@
-"""mjlab 1.3.0 action and motion-command shims for SuperMimic on MOZI V1.0.
+"""mjlab 1.3.0 action and motion-command shims for SuperMimic on MOZI.
 
 Fixes two gaps in `mjlab==1.3.0`:
 1. `OrderedJointPositionAction`: `mjlab 1.3.0`'s `BaseAction._find_targets`
    ignores `preserve_order=True` for JOINT actions, silently returning Tree
    C-order instead of Strategy A-order (causing hip pitch/yaw torque swaps on
-   MOZI V1.0). We resolve joints by name with `preserve_order=True` and assert
+   MOZI). We resolve joints by name with `preserve_order=True` and assert
    exact order match.
 2. `SuperMimicMotionCommand`: subclasses `MotionCommand` to use `MotionLibrary`
    (multi-clip NPZ + clip-boundary handling + attached `ForwardKinematics`) and

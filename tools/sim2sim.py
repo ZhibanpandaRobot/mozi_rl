@@ -23,8 +23,8 @@ import numpy as np
 # Leave the model unset to choose a run by motion name or from the menu.
 # =============================================================================
 ONNX_PATH: str | None = None
-ROBOT_XML: str = "model/mjcf/robot_moziv1.0.xml"
-BAM_JSON: str = "bam/1910_hd1910A_sts3215.json"
+ROBOT_XML: str = "model/mjcf/robot_moziv1.1.xml"
+BAM_JSON: str = "bam/hd1910M.json"
 
 # Optional reference NPZ. Leave unset to read the embedded ONNX motion.
 MOTION_NPZ: str | None = None
@@ -35,7 +35,7 @@ DEFAULT_FALLBACK_DELAY_MS: float = 16.0  # Default for older exports without del
 VIN_NOMINAL: float = 7.7         # Nominal battery voltage in volts. Training range 7.4 to 8.0.
 VIN_DROP_GAIN: float = 0.12      # Voltage sag coefficient in V/Nm. Training range 0.05 to 0.20.
 VIN_MIN: float = 7.0             # Minimum battery voltage in volts.
-KP_FW: float = 5.0               # STS3215 default firmware position-loop gain.
+KP_FW: float = 5.0               # HD1910M default firmware position-loop gain.
 
 # Playback controls
 # LOOP_MODE:
@@ -148,10 +148,10 @@ def relative_ori_rot6d(
 
 
 # =============================================================================
-# NumPy implementation of the BAM M6 STS3215 equations used by bam.mjlab.BamActuator.
+# NumPy implementation of the BAM M6 HD1910M equations used by bam.mjlab.BamActuator.
 # =============================================================================
-class BamM6Sts3215Controller:
-    """Apply the BAM M6 STS3215 actuator law using NumPy."""
+class BamM6Hd1910MController:
+    """Apply the BAM M6 HD1910M actuator law using NumPy."""
 
     ERROR_GAIN = 0.166
     ERROR_GAIN_RATIO = 1.0
@@ -240,7 +240,7 @@ class BamM6Sts3215Controller:
         return out
 
     def update(self, dt: float) -> None:
-        """Update motor torque and the joint friction budget using the BAM M6 STS3215 model."""
+        """Update motor torque and the joint friction budget using the BAM M6 HD1910M model."""
         q = self.data.qpos[self.qpos_ids]
         dq = self.data.qvel[self.dof_ids]
 
@@ -248,7 +248,7 @@ class BamM6Sts3215Controller:
         load = float(np.sum(np.abs(self._prev_motor_torque)))
         vin_eff = max(self.vin_min, self.vin - self.vin_drop_gain * load)
 
-        # Apply the STS3215 firmware position loop and target velocity limit.
+        # Apply the HD1910M firmware position loop and target velocity limit.
         max_step = self.max_velocity * dt
         self.q_target_smooth = np.clip(
             self.q_target,
@@ -300,7 +300,7 @@ class BamM6Sts3215Controller:
 
 
 # =============================================================================
-# Build the MOZI V1.0 scene using the robot and MoziSts3215BamCfg settings.
+# Build the MOZI scene using the robot and MoziHd1910MBamCfg settings.
 # =============================================================================
 def build_mozi_model(
     robot_xml: Path,
@@ -667,7 +667,7 @@ class SuperMimicOnnxBundle:
 # Native Sim2Sim runner
 # =============================================================================
 class MoziSuperMimicSim2Sim:
-    """Run the actor in closed loop with native MuJoCo and BAM M6 STS3215 actuators."""
+    """Run the actor in closed loop with native MuJoCo and BAM M6 HD1910M actuators."""
 
     def __init__(
         self,
@@ -746,7 +746,7 @@ class MoziSuperMimicSim2Sim:
                 ],
                 dtype=np.float64,
             )
-        self.bam = BamM6Sts3215Controller(
+        self.bam = BamM6Hd1910MController(
             bam_params,
             list(bundle.tree_joint_names),
             self.model,
@@ -916,7 +916,7 @@ class MoziSuperMimicSim2Sim:
 # Command-line interface and main loop
 # =============================================================================
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="MOZI V1.0 SuperMimic ONNX MuJoCo Sim2Sim 回放与 Sim2Real 压测工具")
+    p = argparse.ArgumentParser(description="MOZI SuperMimic ONNX MuJoCo Sim2Sim 回放与 Sim2Real 压测工具")
     p.add_argument(
         "--motion_name",
         "--motion-name",
@@ -936,7 +936,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--run", dest="run_id", type=str, default=None, help="可选：指定历史时间戳子目录")
     p.add_argument("--onnx", type=str, default=ONNX_PATH, help="可选：直接指定 policy.onnx 路径")
     p.add_argument("--xml", type=str, default=ROBOT_XML, help="机器人 MJCF 模型路径")
-    p.add_argument("--bam-json", type=str, default=BAM_JSON, help="BAM STS3215 参数 JSON 路径")
+    p.add_argument("--bam-json", type=str, default=BAM_JSON, help="BAM HD1910M 参数 JSON 路径")
     p.add_argument("--motion", type=str, default=MOTION_NPZ, help="可选：外部参考动作 .npz")
     p.add_argument("--delay-ms", type=float, default=DELAY_MS, help="BAM 舵机延迟 (ms)，省略则按模型元数据/manifest 自动匹配")
     p.add_argument("--kp-legs", type=float, default=None, help="覆写 12 个腿部关节 BAM Kp（默认读 ONNX 元数据）")
@@ -1065,7 +1065,7 @@ def main() -> None:
         f"CyclicTrain={bundle.meta.get('cyclic_motion', 'false')}"
     )
     print(
-        f"[Sim2Sim] BAM    : STS3215 M6, Kp(legs={sim.kp_legs:.1f}, others={sim.kp_others:.1f}), Vin={VIN_NOMINAL}V, "
+        f"[Sim2Sim] BAM    : HD1910M M6, Kp(legs={sim.kp_legs:.1f}, others={sim.kp_others:.1f}), Vin={VIN_NOMINAL}V, "
         f"Delay={sim.delay_ms:.1f}ms ({sim.delay_steps} substeps), Gyro={sim.gyro_frame}"
     )
     print(

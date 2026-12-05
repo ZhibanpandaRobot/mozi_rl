@@ -1,4 +1,4 @@
-"""Pure-Python SuperMimic recipes facade for MOZI V1.0 (no torch/mjlab/mujoco imports).
+"""Pure-Python SuperMimic recipes facade for MOZI (no torch/mjlab/mujoco imports).
 
 The canonical modular definitions now live in `rl/tasks/supermimic/configs/`:
 - `configs/asset_cfg.py`

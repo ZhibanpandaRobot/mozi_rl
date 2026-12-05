@@ -84,8 +84,8 @@ Outputs are written by default to **`rl/tasks/supermimic/motion_reference/<motio
 
 | File | Purpose |
 | --- | --- |
-| `<motion_name>.npz` | 50 Hz 19-DoF MOZI V1.0 reference trajectory read during training. |
-| `<motion_name>.mp4` | **Visual comparison preview** showing the source motion alongside the retargeted MOZI V1.0 MuJoCo render and quality overlay. |
+| `<motion_name>.npz` | 50 Hz 19-DoF MOZI V1.1 reference trajectory read during training. |
+| `<motion_name>.mp4` | **Visual comparison preview** showing the source motion alongside the retargeted MOZI V1.1 MuJoCo render and quality overlay. |
 | `<motion_name>.report.json` | Detailed quality report (overall score, red-line violations, foot slip, joint speeds, torque utilization, foot-lift heights). |
 
 Review the preview and report (default Linux desktop players often lack H.264 codecs and may fail to play `.mp4` files; installing `mpv`, `vlc`, or `ffmpeg` is recommended):
@@ -155,9 +155,9 @@ Each run writes to **`rl/runs/<motion_name>/<timestamp>/`**:
 
 ### Reference training baseline
 
-| Item | Typical value (MOZI V1.0 SuperMimic) |
+| Item | Typical value (MOZI V1.1 SuperMimic) |
 | --- | --- |
-| Robot / actuator | MOZI V1.0 (19-DoF), STS3215 (`bam/1910_hd1910A_sts3215.json`, graded per-joint RAM Kp) |
+| Robot / actuator | MOZI V1.1 (19-DoF), HD1910M (`bam/hd1910M.json`, graded per-joint RAM Kp) |
 | Hardware & VRAM | Single NVIDIA GPU (>= 6 GiB free VRAM; validated on RTX 5090 / RTX 4090 class) |
 | Iterations | Quick smoke test: `--iterations 200`; full deployable run: `4500`–`5000` iterations |
 | Acceptance target | `tools/sim2sim.py --policy "$POLICY_JSON" --stress` passing `13/13` scenarios (0 falls) |

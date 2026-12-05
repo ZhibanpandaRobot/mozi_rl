@@ -1,6 +1,6 @@
 """Read-only training-stack and robot-model preflight.
 
-Defaults to verifying the active MOZI V1.0 (19-DoF STS3215 / SuperMimic) robot
+Defaults to verifying the active MOZI (19-DoF HD1910M / SuperMimic) robot
 contract and installed dependencies without requiring legacy HD1910 BAM support.
 Pass ``--walk-standup`` to check the walk replay and stand-up model instead.
 """

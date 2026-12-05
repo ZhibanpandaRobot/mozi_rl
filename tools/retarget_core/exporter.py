@@ -42,7 +42,7 @@ def export_supermimic_npz(
     fps: float = 50.0,
     metadata: dict | None = None,
 ) -> dict[str, np.ndarray]:
-    """Run exact MuJoCo FK on robot_moziv1.0.xml and save SuperMimic-ready .npz."""
+    """Run exact MuJoCo FK on robot_moziv1.1.xml and save SuperMimic-ready .npz."""
     output_path = Path(output_path).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -82,7 +82,7 @@ def export_supermimic_npz(
 
     meta_dict = {
         "schema": "supermimic-moziv1-v2",
-        "robot": "moziv1.0",
+        "robot": "moziv1.1",
         "mjcf": robot.mjcf_path.name,
         "retargeter": "PyRoki spacetime LM + OmniRetarget Interaction Mesh",
         "fps": float(fps),

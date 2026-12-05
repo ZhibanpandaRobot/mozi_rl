@@ -1,8 +1,8 @@
-"""MOZI V1.0 BAM STS3215 actuator implementation for SuperMimic.
+"""MOZI BAM HD1910M actuator implementation for SuperMimic.
 
 Declarative parameters (gains, voltage/sag, delay presets) live in
 `configs/actuator_cfg.py`. This module implements the mjlab/BAM runtime class
-`MoziSts3215Bam` and the factory `build_bam_actuator_cfg()`.
+`MoziHd1910MBam` and the factory `build_bam_actuator_cfg()`.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ import types
 
 import torch
 
-from rl.core.actuator import Sts3215Bam, Sts3215BamCfg
+from rl.core.actuator import Hd1910MBam, Hd1910MBamCfg
 
 from . import robot
 from .configs.actuator_cfg import ActuatorCfg
@@ -20,10 +20,10 @@ from .configs.actuator_cfg import ActuatorCfg
 _LEG_JOINT_SET = frozenset(robot.LEG_JOINTS)
 
 
-class MoziSts3215Bam(Sts3215Bam):
-    """Sts3215Bam with strict target order, per-joint nominal Kp, and episode-constant delay."""
+class MoziHd1910MBam(Hd1910MBam):
+    """Hd1910MBam with strict target order, per-joint nominal Kp, and episode-constant delay."""
 
-    cfg: MoziSts3215BamCfg
+    cfg: MoziHd1910MBamCfg
 
     def edit_spec(self, spec, target_names: list[str]) -> None:
         super().edit_spec(spec, target_names)
@@ -124,7 +124,7 @@ class MoziSts3215Bam(Sts3215Bam):
 
 
 @dataclass(kw_only=True)
-class MoziSts3215BamCfg(Sts3215BamCfg):
+class MoziHd1910MBamCfg(Hd1910MBamCfg):
     kp_fw_legs: float = 5.0
     kp_fw_others: float = 5.0
     kp_fw_map: tuple[tuple[str, float], ...] = ()
@@ -135,7 +135,7 @@ class MoziSts3215BamCfg(Sts3215BamCfg):
     delay_step_jitter_max: int = 0
 
     def build(self, entity, target_ids, target_names):
-        return MoziSts3215Bam(self, entity, target_ids, target_names)
+        return MoziHd1910MBam(self, entity, target_ids, target_names)
 
 
 def build_bam_actuator_cfg(
@@ -145,8 +145,8 @@ def build_bam_actuator_cfg(
     randomize: bool = True,
     play: bool = False,
     target_names: tuple[str, ...] = robot.TREE_JOINTS,
-) -> MoziSts3215BamCfg:
-    """Build a `MoziSts3215BamCfg` from declarative `ActuatorCfg` settings."""
+) -> MoziHd1910MBamCfg:
+    """Build a `MoziHd1910MBamCfg` from declarative `ActuatorCfg` settings."""
     if randomize:
         delay_min = act_cfg.delay_min_lag
         delay_max = act_cfg.delay_max_lag
@@ -159,7 +159,7 @@ def build_bam_actuator_cfg(
 
     kp_map = tuple((n, act_cfg.joint_kp_fw(n)) for n in target_names)
 
-    return MoziSts3215BamCfg(
+    return MoziHd1910MBamCfg(
         motor_name=None,
         model=None,
         json_path=str(act_cfg.bam_json_path),

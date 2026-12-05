@@ -1,4 +1,4 @@
-"""Self-contained MOZI V1.0 (`model/`) robot runtime contract for SuperMimic.
+"""Self-contained MOZI (`model/`) robot runtime contract for SuperMimic.
 
 Declarative constants (paths, 19-DoF Policy A-order / MJCF Tree C-order, HOME,
 action scales, timing, expected axes) live in `configs/asset_cfg.py` and
@@ -128,7 +128,7 @@ __all__ = [
 
 
 def robot_spec(*, add_sole_sites: bool = True, exclude_adjacent: bool = True) -> mujoco.MjSpec:
-    """Load `robot_moziv1.0.xml` into an MjSpec with standard SuperMimic settings.
+    """Load `robot_moziv1.1.xml` into an MjSpec with standard SuperMimic settings.
 
     - Sets physics timestep to `DT` (0.004s -> 50 Hz at decimation=5).
     - Configures contact friction/condim and prioritizes sole collision geoms.
@@ -137,7 +137,7 @@ def robot_spec(*, add_sole_sites: bool = True, exclude_adjacent: bool = True) ->
     - Verifies exact body order, hinge joint C-order, and actuator-to-hinge alignment.
     """
     if not XML.is_file():
-        raise FileNotFoundError(f"Missing MOZI V1.0 MJCF: {XML}")
+        raise FileNotFoundError(f"Missing MOZI MJCF: {XML}")
     spec = mujoco.MjSpec.from_file(str(XML))
     spec.modelname = MODEL_ID
     spec.option.timestep = DT
@@ -211,7 +211,7 @@ def _verify_compiled_model(model: mujoco.MjModel) -> None:
 
 @lru_cache(maxsize=1)
 def hard_limits() -> dict[str, tuple[float, float]]:
-    """Mechanical hard limits (rad) read directly from `robot_moziv1.0.xml`."""
+    """Mechanical hard limits (rad) read directly from `robot_moziv1.1.xml`."""
     model = robot_spec().compile()
     bounds: dict[str, tuple[float, float]] = {}
     for name in TREE_JOINTS:
@@ -305,7 +305,7 @@ def build_fk(
     device: str = "cpu",
     dtype=None,
 ):
-    """Construct differentiable `ForwardKinematics` for MOZI V1.0."""
+    """Construct differentiable `ForwardKinematics` for MOZI."""
     import torch
     from .utils.forward_kinematics import ForwardKinematics
 
@@ -320,7 +320,7 @@ def build_fk(
 
 
 def audit() -> dict:
-    """Run a full structural, physical, and contract audit of MOZI V1.0."""
+    """Run a full structural, physical, and contract audit of MOZI."""
     model = robot_spec().compile()
     data = mujoco.MjData(model)
     h = home_height()

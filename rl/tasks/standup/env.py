@@ -1,9 +1,8 @@
-"""Shared moziv2 simulation, actor observations and reset events used by standup."""
+"""Shared simulation, actor observations and reset events used by standup."""
 
 import math
 from dataclasses import dataclass
 
-import mujoco
 import torch
 from mjlab.entity import EntityArticulationInfoCfg, EntityCfg
 from mjlab.envs import ManagerBasedRlEnvCfg
@@ -21,8 +20,8 @@ from mjlab.utils.noise import UniformNoiseCfg as Unoise
 from mjlab.utils.spec_config import CollisionCfg
 from mjlab.viewer import ViewerConfig
 
-from ...core import sts3215 as motor
-from ...core.actuator import Sts3215BamCfg
+from ...core import hd1910m as motor
+from ...core.actuator import Hd1910MBamCfg
 from ...core.ordered_action import OrderedJointPositionActionCfg
 from ..walk.robot import ACTION_NAMES as ACTION_JOINTS
 from . import assets, realism
@@ -444,11 +443,11 @@ def soft_clip(info):
 def robot_cfg(xml, info, st):
     home = assets.home()
     if st.realism:
-        spec_fn = lambda: realism.add_gap_joints(mujoco.MjSpec.from_file(str(xml)))
+        spec_fn = lambda: realism.add_gap_joints(assets.spec(xml))
         delay = (0, realism.LAT["max_lag"])
         extra = (realism.gap_actuator_cfg()(target_names_expr=realism.GAP["names"]),)
     else:
-        spec_fn = lambda: mujoco.MjSpec.from_file(str(xml))
+        spec_fn = lambda: assets.spec(xml)
         delay = st.delay_steps
         extra = ()
     return EntityCfg(
@@ -466,7 +465,7 @@ def robot_cfg(xml, info, st):
         ),
         articulation=EntityArticulationInfoCfg(
             actuators=(
-                Sts3215BamCfg(
+                Hd1910MBamCfg(
                     target_names_expr=(SERVOS,),
                     json_path=str(motor.JSON),
                     kp_fw=KP_BASE,

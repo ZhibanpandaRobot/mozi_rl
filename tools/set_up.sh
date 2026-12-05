@@ -802,10 +802,12 @@ for dist_candidates, mod_name in pkgs:
     dname, dver = _dist_ver(*dist_candidates)
     print(f"  [OK] {dname:24s} == {dver}")
 
-# Load the repository's STS3215 calibration with BAM.
+# Load the repository's HD1910M calibration with BAM.
 if not skip_bam:
-    bam_json = repo_root / "bam" / "1910_hd1910A_sts3215.json"
+    bam_json = repo_root / "bam" / "hd1910M.json"
     if bam_json.is_file():
+        sys.path.insert(0, str(repo_root))
+        import rl.core.bam_hd1910m  # registers the hd1910M actuator key
         from bam.model import load_model
         load_model(str(bam_json))
         print(f"  [OK] BAM 模型加载成功          : {bam_json.name}")

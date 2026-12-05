@@ -1,17 +1,17 @@
 {
   "robot": "real",
-  "xml": "robot_standup.xml",
-  "mass_kg": 1.15800054,
+  "xml": "model/mjcf/robot_moziv1.1.xml",
+  "mass_kg": 1.1109993599999999,
   "root_pos": [
     0.0,
     0.0,
-    0.17031006546386707
+    0.16940915265677192
   ],
   "root_quat": [
-    0.6880749229965445,
-    0.00024054932015003856,
-    0.7256395347424197,
-    0.0003287827989924202
+    0.7016686154726518,
+    0.0009620715644222993,
+    0.7125022182684589,
+    -0.0009041247271157016
   ],
   "joint_pos": {
     "head": 0.0,
@@ -34,21 +34,21 @@
     "left_ankle_pitch": 0.21755613928684614,
     "left_ankle_roll": -0.29797041011537556
   },
-  "start_trunk_height": 0.17031006546386707,
+  "start_trunk_height": 0.16940915265677192,
   "start_com": [
-    -0.02489697879708514,
-    5.433741934292201e-06,
-    0.1130715815827856
+    -0.001889116174859983,
+    0.00056229555809218,
+    0.10798861909398758
   ],
-  "stand_height": 0.24507874469485055,
+  "stand_height": 0.2092738411380143,
   "hard_limits": {
     "head": [
       -0.785,
       0.785
     ],
     "right_shoulder_pitch": [
-      -3.142,
-      1.571
+      -3.316,
+      1.745
     ],
     "right_shoulder_roll": [
       -3.142,
@@ -58,17 +58,17 @@
       -1.571,
       1.571
     ],
-    "right_hip_pitch": [
-      -2.0944,
-      2.0944
+    "right_hip_yaw": [
+      -1.571,
+      1.571
     ],
     "right_hip_roll": [
       -1.745,
       0.524
     ],
-    "right_hip_yaw": [
-      -1.571,
-      1.571
+    "right_hip_pitch": [
+      -2.0944,
+      2.0944
     ],
     "right_knee": [
       0.0,
@@ -83,8 +83,8 @@
       0.524
     ],
     "left_shoulder_pitch": [
-      -3.142,
-      1.571
+      -3.316,
+      1.745
     ],
     "left_shoulder_roll": [
       0.0,
@@ -94,17 +94,17 @@
       -1.571,
       1.571
     ],
-    "left_hip_pitch": [
-      -2.0944,
-      2.0944
+    "left_hip_yaw": [
+      -1.571,
+      1.571
     ],
     "left_hip_roll": [
       -0.524,
       1.745
     ],
-    "left_hip_yaw": [
-      -1.571,
-      1.571
+    "left_hip_pitch": [
+      -2.0944,
+      2.0944
     ],
     "left_knee": [
       0.0,
@@ -121,30 +121,23 @@
   },
   "hull_excludes_added": [
     [
-      "left_hip_roll",
-      "trunk"
+      "trunk",
+      "right_hip_roll"
     ],
     [
-      "left_hip_yaw",
-      "trunk"
+      "trunk",
+      "right_hip_yaw"
     ],
     [
-      "right_hip_roll",
-      "trunk"
+      "trunk",
+      "left_hip_roll"
     ],
     [
-      "right_hip_yaw",
-      "trunk"
+      "trunk",
+      "left_hip_yaw"
     ]
   ],
-  "static_gap_mm": -35.0455728290425,
-  "static_gap_check_mm": -27.791948431520623,
-  "settle_floor_force_N": {
-    "foot": 4.815,
-    "foot_2": 6.52
-  },
-  "settle_gap_mm": -32.44987519804756,
-  "settle_max_qvel": 0.11362550769414909,
-  "settle_joint_err_deg": 1.5052412729743567,
-  "pose_file": "poses/real.json"
+  "settle_s": 3.0,
+  "settle_max_qvel": 0.01665835646951489,
+  "settle_joint_err_deg": 1.8589825942838627
 }

@@ -1,4 +1,4 @@
-"""Offline-first joint World-Model + BPTT Actor-Critic training runner for MOZI V1.0.
+"""Offline-first joint World-Model + BPTT Actor-Critic training runner for MOZI.
 
 Ported and adapted from HybridRobotics/supermimic
 (`src/supermimic/runners/supermimic_runner.py`, Apache License 2.0).
@@ -9,7 +9,7 @@ Local adaptations:
 - Full BAM 50ms latency support via `action_history_len` ring buffer tracked
   during real sim collection and passed into `ReplayBuffer` -> `WorldModelLearner`
   -> `WorldModelEnv`.
-- Wires MOZI V1.0 `obs_joint_indices=robot.POLICY_IN_TREE_IDX` (19-DoF C-order
+- Wires MOZI `obs_joint_indices=robot.POLICY_IN_TREE_IDX` (19-DoF C-order
   physics -> 19-DoF Policy A-order actor proprio & goal content, including `head`) and MOZI reward scale.
 """
 

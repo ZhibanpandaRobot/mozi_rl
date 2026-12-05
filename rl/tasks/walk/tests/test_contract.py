@@ -23,7 +23,7 @@ def test_onnx_metadata_rejects_unknown_recipes():
 
 
 def test_joint_limits_follow_the_walk_contract():
-    assert joint_limits.resolve() == joint_limits.robot_table() == "moziv2"
+    assert joint_limits.resolve() == joint_limits.robot_table() == "moziv1.1"
     soft, hard = joint_limits.soft_rad(), joint_limits.hard_rad()
     assert set(soft) == set(hard) == set(robot.MODEL_NAMES)
     margin = math.radians(robot.HARD_MARGIN_DEG)

@@ -1882,7 +1882,7 @@
                   "delay_per_env_phase": true,
                   "delay_update_period": 0,
                   "frictionloss": null,
-                  "json_path": "bam/1910_hd1910A_sts3215.json",
+                  "json_path": "bam/hd1910M.json",
                   "kp_fw": 5.0,
                   "model": null,
                   "motor_name": null,
@@ -1988,7 +1988,7 @@
               "pos": [
                 0.0,
                 0.0,
-                0.24507874469485055
+                0.2092738411380143
               ],
               "rot": [
                 1.0,
@@ -2301,7 +2301,7 @@
               "tendon_ids": "slice(None, None, None)",
               "tendon_names": null
             },
-            "minimum_height": 0.1
+            "minimum_height": 0.064
           },
           "time_out": false
         },

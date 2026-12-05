@@ -1,12 +1,12 @@
-"""Nominal moziv2 joint contract shared by walk and standup, in policy order (right side first)."""
+"""Nominal joint contract shared by walk and standup, in policy order (right side first)."""
 
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-XML = ROOT / "model/mjcf/robot_moziv1.0.xml"
-BAM = ROOT / "bam/1910_hd1910A_sts3215.json"
+XML = ROOT / "model/mjcf/robot_moziv1.1.xml"
+BAM = ROOT / "bam/hd1910M.json"
 
 # name, right/left HOME (deg), right/left soft range (deg), nominal BAM Kp.
 # Soft ranges are the mechanical stops moved 5 deg inwards (HARD_MARGIN_DEG).

@@ -1,1 +1,1 @@
-"""SuperMimic task specifications and MOZI V1.0 environment configurations."""
+"""SuperMimic task specifications and MOZI environment configurations."""

@@ -2,6 +2,8 @@
 
 [English](README.md) | [中文](docs/zh/索引.md)
 
+[MOZI official website](https://www.zhibanpanda.com/mozi)
+
 ## About MOZI
 
 MOZI is a desktop-sized bipedal humanoid robot that brings together multi-joint motion, posture sensing, intelligent policies and web-based debugging. Its compact body and integrated hardware and software architecture bring the development process from robot models and simulation to real-world operation onto the desktop, supporting technical exploration, algorithm development, education and maker projects.
@@ -44,15 +46,15 @@ The robot has 19 controllable servo joints and uses a layered Linux + MCU contro
 
 ### Path A: Minimal local verification (CPU, no GPU required)
 
-Verified on **Ubuntu 22.04 / 24.04 LTS** (x86_64) + Python 3.12. Verify the MOZI V1.0 model, actuator profiles, and environment from the `mozi_rl/` root:
+Verified on **Ubuntu 22.04 / 24.04 LTS** (x86_64) + Python 3.12. Verify the MOZI V1.1 model, actuator profiles, and environment from the `mozi_rl/` root:
 
 ```bash
 conda activate mozi_train   # or Python 3.12 with numpy, mujoco, pytest installed
 python -m rl.scripts.doctor
-python -m pytest -q rl/core/tests/test_urdf_builder.py rl/tasks/walk/tests/test_contract.py
+python -m pytest -q rl/tasks/walk/tests/test_contract.py
 ```
 
-Expected result: `doctor.py` prints JSON with `"model_id": "moziv1.0-1119-zero"`, `"dof": 19`, `"action_dof": 19`, `"policy_dt": 0.02`, and pytest reports all tests passed.
+Expected result: `doctor.py` prints JSON with `"model_id": "moziv1.1-1128"`, `"dof": 19`, `"action_dof": 19`, `"policy_dt": 0.02`, and pytest reports all tests passed.
 
 ### Path B: GPU SuperMimic training (Ubuntu 22.04 / 24.04 + NVIDIA CUDA)
 
@@ -75,10 +77,10 @@ This repository (`mozi_rl`) is the **offline simulation, retargeting, and RL tra
 
 | Task | Robot model | Actuator / BAM | Training | Sim2Sim | Real hardware | Guide |
 | --- | --- | --- | --- | --- | --- | --- |
-| **SuperMimic dance / imitation** | MOZI V1.0 (19-DoF) | STS3215 (`bam/1910_hd1910A_sts3215.json`, pinned `62bd8ce1`) | Verified (GPU) | Verified (13-scenario stress) | Verified via `mozi_runtime` | [Dance](docs/en/tasks/dance.md) |
-| **Walk** | moziv2 | STS3215 (`bam/1910_hd1910A_sts3215.json`) | PPO from scratch or continuation (GPU) | `recipe=walk` replay | Export to `mozi_runtime` | [Walk](docs/en/tasks/walk.md) |
-| **Run** | MOZI V1.0 | External / custom | No dedicated recipe bundled | Evaluation supported | Separate `run.onnx` in `mozi_runtime` | [Run](docs/en/tasks/run.md) |
-| **Stand-up** | moziv2 | STS3215 (`bam/1910_hd1910A_sts3215.json`) | Online DAgger with walk and get-up teachers (GPU) | `recipe=standup` replay | Requires runtime command gating | [Stand-up](docs/en/tasks/standup.md) |
+| **SuperMimic dance / imitation** | MOZI V1.1 (19-DoF) | HD1910M (`bam/hd1910M.json`, pinned `62bd8ce1`) | Verified (GPU) | Verified (13-scenario stress) | Verified via `mozi_runtime` | [Dance](docs/en/tasks/dance.md) |
+| **Walk** | MOZI V1.1 | HD1910M (`bam/hd1910M.json`) | PPO from scratch or continuation (GPU) | `recipe=walk` replay | Export to `mozi_runtime` | [Walk](docs/en/tasks/walk.md) |
+| **Run** | MOZI V1.1 | External / custom | No dedicated recipe bundled | Evaluation supported | Separate `run.onnx` in `mozi_runtime` | [Run](docs/en/tasks/run.md) |
+| **Stand-up** | MOZI V1.1 | HD1910M (`bam/hd1910M.json`) | Online DAgger with walk and get-up teachers (GPU) | `recipe=standup` replay | Requires runtime command gating | [Stand-up](docs/en/tasks/standup.md) |
 
 ### Entry points overview
 
@@ -106,7 +108,7 @@ mozi_rl/
 │   ├── zh/                  Chinese guides
 │   ├── licenses/            Third-party license texts
 │   └── media/               Documentation images and videos
-├── model/                   MOZI V1.0 MJCF, URDF, meshes and contract README
+├── model/                   MOZI V1.1 MJCF, URDF, meshes and contract README
 ├── rl/
 │   ├── core/                Shared reinforcement-learning components
 │   ├── scripts/             Preflight (`doctor.py`), training and evaluation scripts
@@ -121,7 +123,7 @@ mozi_rl/
 
 ## Licensing
 
-MOZI supports education, research and non-commercial exploration. Original project code and documentation are distributed under the [MIT License](LICENSE), which permits commercial use subject to its terms. This project goal does not add a non-commercial restriction to MIT-licensed material.
+Original MOZI project code and documentation are licensed under the [GNU GPL v3](LICENSE), copyright © 2026 MOZI contributors. Commercial use and sale are permitted under its terms. When distributing covered software, including modified versions, binaries or software bundled with a robot, distributors must comply with GPLv3, including providing the corresponding source code as required by the license. Private use alone does not require publication of source code.
 
 Third-party software, models and other material retain their own licenses or permissions; MOZI does not add restrictions to rights already granted by their respective rights holders. Robot models, motions, media and weights require separate provenance and rights checks. Do not assume an asset can be redistributed or used commercially merely because it is present in this repository. See [licenses and third-party provenance](docs/en/licenses.md) for sources and applicable checks.
 

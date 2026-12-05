@@ -1,4 +1,4 @@
-"""PyRoki spacetime optimizer merged with OmniRetarget Interaction Mesh for MOZI V1.0."""
+"""PyRoki spacetime optimizer merged with OmniRetarget Interaction Mesh for MOZI."""
 
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ class SolverWeights:
     obb_self_collision: float = 450.0
     self_collision: float = 100.0
     self_collision_margin: float = 0.004
-    # Sole-centered CoM boxes accounting for real MOZI V1.0 +15mm forward battery/UNO-Q CoM shift:
+    # Sole-centered CoM boxes accounting for the forward battery/UNO-Q CoM shift:
     # sole_xy sits at +21.7mm ahead of ankle; -3.5mm bias places CAD CoM at +18.2mm (heel-safe under -22mm DR) -> real CoM at +33.2mm.
     double_box_x: float = 0.016
     double_box_y: float = 0.012
@@ -176,7 +176,7 @@ def build_filtered_robot_collision(
 
 
 class MoziPyRokiRetargeter:
-    """Reusable XLA-cached PyRoki + Interaction Mesh retargeter for MOZI V1.0."""
+    """Reusable XLA-cached PyRoki + Interaction Mesh retargeter for MOZI."""
 
     def __init__(self, robot_model: MoziV1Model) -> None:
         self.robot_model = robot_model
@@ -213,7 +213,7 @@ class MoziPyRokiRetargeter:
         self.l_hip_roll_jid = int(robot_model.joint_names.index("left_hip_roll"))
         self.q_guard_r = jnp.array([-0.32, -0.12, 0.25], dtype=jnp.float32)
         self.q_guard_l = jnp.array([-0.32, 0.12, -0.25], dtype=jnp.float32)
-        # Lower wrist_tip landmark chasing (5.0 vs elbow 13.5) so MOZI V1.0's 3-DOF Y-X-X arms (no shoulder_yaw)
+        # Lower wrist_tip landmark chasing (5.0 vs elbow 13.5) so MOZI's 3-DOF Y-X-X arms (no shoulder_yaw)
         # follow natural upper-arm direction + smooth elbow roll without chicken-wing shoulder_roll flare.
         self.per_landmark_weights = jnp.array([22.0, 14.0, 6.0, 8.0, 16.0, 35.0, 8.0, 16.0, 35.0, 8.0, 13.5, 8.5, 8.0, 13.5, 8.5], dtype=jnp.float32)
         self.r_sh_lm_idx = int(lm_i["right_shoulder_roll"])
@@ -381,8 +381,8 @@ class MoziPyRokiRetargeter:
                 ey = jnp.maximum(0.0, dy - ly) - jnp.maximum(0.0, -dy - ly)
                 return active * jnp.array([ex, ey], dtype=jnp.float32) * weight
 
-            def _sts3215_tau_ceiling(qd_abs: jax.Array) -> jax.Array:
-                # Exact STS3215 BAM M6 net shaft ceiling at 7.47 V under bus load.
+            def _hd1910m_tau_ceiling(qd_abs: jax.Array) -> jax.Array:
+                # Exact HD1910M BAM M6 net shaft ceiling at 7.47 V under bus load.
                 tau_m = jnp.maximum(0.05, (0.5644993 * 7.469 - (0.5644993**2) * qd_abs) / 2.9664762)
                 return jnp.maximum(0.15, (1.0 - 0.3534653) * tau_m - 0.0119507)
 
@@ -591,7 +591,7 @@ class MoziPyRokiRetargeter:
                 )
                 f_grav = (1.0 - is_air_f) * jnp.array([0.0, 0.0, self.total_mass * 9.81], dtype=jnp.float32)
                 tau_stat = _leg_grf_torques(T_wl, com_xy, r_sole, l_sole, f_grav, eff_sr, eff_sl, eff_dbl)
-                tau_ceil_0 = _sts3215_tau_ceiling(jnp.zeros(10, dtype=jnp.float32))
+                tau_ceil_0 = _hd1910m_tau_ceiling(jnp.zeros(10, dtype=jnp.float32))
                 res_tau_stat = jnp.maximum(0.0, jnp.abs(tau_stat) - w.static_torque_ratio * tau_ceil_0) * (w.static_torque_barrier * f_boost[2])
                 # Smooth APA-weighted single-leg knee barrier (relaxed smoothly via eff_sr/eff_sl on wide two-foot lunges,
                 # zero step-function liftoff shock for clean fluidity & zero stance skating!).
@@ -724,7 +724,7 @@ class MoziPyRokiRetargeter:
                 tau_dyn = _leg_grf_torques(T_wl_c, zmp_xy, r_sole_c3, l_sole_c3, f_dyn, eff_sr_z, eff_sl_z, eff_dbl_z)
                 qd_c = 0.5 * jnp.abs(vals[v_qn] - vals[v_qp]) / dt
                 qd_legs = jnp.concatenate([qd_c[self.r_leg_torque_jids], qd_c[self.l_leg_torque_jids]])
-                tau_ceil_dyn = _sts3215_tau_ceiling(qd_legs)
+                tau_ceil_dyn = _hd1910m_tau_ceiling(qd_legs)
                 res_tau_dyn = jnp.maximum(0.0, jnp.abs(tau_dyn) - w.dyn_torque_ratio * tau_ceil_dyn) * (w.dyn_torque_barrier * zmp_boost)
                 return jnp.concatenate(
                     [
@@ -925,7 +925,7 @@ class MoziPyRokiRetargeter:
             init_rp_np = np.asarray(targets.target_root_pos, dtype=np.float32).copy()
             init_q_np = np.tile(np.asarray(self.home_q, dtype=np.float32)[None, :], (t_len, 1))
             init_q_np[:, 0] = tgt_head_np
-            # Warm-initialize all 6 arm joints directly on MOZI V1.0's exact continuous 3-DOF Y-X-X arm manifold
+            # Warm-initialize all 6 arm joints directly on MOZI's exact continuous 3-DOF Y-X-X arm manifold
             # so overhead/expressive arm swings never get trapped in wrong-elbow-sign local minima!
             jn_list = list(self.robot_model.joint_names)
             if getattr(targets, "target_arm_q", None) is not None and targets.target_arm_q.shape == (t_len, 6):

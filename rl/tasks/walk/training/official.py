@@ -361,7 +361,7 @@ def environment(num_envs=4096, play=False, randomize=True):
             func=step_curriculum, params={"stages": [{"step": 3000 * 24, "apply": harder_stage}]}
         )
     }
-    cfg.terminations["fell_over"] = TerminationTermCfg(func=root_height_below_minimum, params={"minimum_height": 0.10})
+    cfg.terminations["fell_over"] = TerminationTermCfg(func=root_height_below_minimum, params={"minimum_height": 0.064})
 
     if play:
         cfg.curriculum = {}

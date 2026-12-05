@@ -37,9 +37,9 @@ class WalkRecipe(
         self.BaseSwingHeight = self._make_BaseSwingHeight()
         self.SwingHeight = self._make_SwingHeight()
         self.gated_curriculum = self._make_gated_curriculum()
-        trace = Path(__file__).with_name("latency_v3_0748_us.txt")
+        trace = Path(__file__).with_name("latency_fw1130_us.txt")
         self.board_us = [int(line) for line in trace.read_text().splitlines()]
-        if len(self.board_us) != 2914 or (min(self.board_us), max(self.board_us)) != (9208, 21734):
+        if len(self.board_us) != 4495 or (min(self.board_us), max(self.board_us)) != (8187, 12238):
             raise ValueError("Walk measured-latency trace differs from the calibrated data")
 
     def __deepcopy__(self, memo):

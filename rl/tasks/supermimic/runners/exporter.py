@@ -1,7 +1,7 @@
 """ONNX exporter, parity verifier (< 1e-4), and inference wrapper for SuperMimic.
 
 Ported and adapted from HybridRobotics/supermimic (`src/supermimic/runners/exporter.py`,
-Apache License 2.0) to conform to MOZI V1.0's `mozi-supermimic-v1` deploy contract:
+Apache License 2.0) to conform to MOZI's `mozi-supermimic-v1` deploy contract:
 - Full 19-DoF Policy A-order actuated joints (`ONNX_JOINT_NAMES == JOINTS == head + BODY_JOINTS`).
 - Verifies every exported ONNX graph against PyTorch over 20 random inputs using
   `onnxruntime` (`max_abs_error < 1e-4`) and writes `policy_contract.json`.
@@ -276,7 +276,7 @@ def _base_mozi_contract(
         "motion_sha256": motion_sha256,
         "xml_sha256": hashlib.sha256(robot.XML.read_bytes()).hexdigest(),
         "bam_sha256": hashlib.sha256(robot.BAM_JSON.read_bytes()).hexdigest(),
-        "bam_motor": "sts3215",
+        "bam_motor": "hd1910M",
         "firmware_kp": str(kp_fw_others),
         "kp_fw_legs": str(kp_fw_legs),
         "kp_fw_others": str(kp_fw_others),

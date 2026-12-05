@@ -1,4 +1,4 @@
-"""Self-contained CLI training entry for SuperMimic on MOZI V1.0.
+"""Self-contained CLI training entry for SuperMimic on MOZI.
 
 Usage (from repository root):
     python tools/train_supermimic.py --motion_name=popping_c01
@@ -266,7 +266,7 @@ def snapshot_supermimic(directory: Path) -> dict[str, str]:
             shutil.copy2(source, target)
             hashes[rel.as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
 
-    for rel_str in ("bam/1910_hd1910A_sts3215.json", "rl/policy_manifest.py", "rl/core/actuator.py", "rl/core/sts3215.py"):
+    for rel_str in ("bam/hd1910M.json", "rl/policy_manifest.py", "rl/core/actuator.py", "rl/core/hd1910m.py", "rl/core/bam_hd1910m.py"):
         source = root / rel_str
         if source.is_file():
             target = directory / "source" / rel_str
@@ -278,7 +278,7 @@ def snapshot_supermimic(directory: Path) -> dict[str, str]:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="Train SuperMimic on MOZI V1.0（产物按 rl/runs/<motion_name>/<timestamp>/ 组织）",
+        description="Train SuperMimic on MOZI（产物按 rl/runs/<motion_name>/<timestamp>/ 组织）",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     p.add_argument(
@@ -299,7 +299,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--demo-motion",
         action="store_true",
-        help="Generate a 3.0s procedural MOZI V1.0 demo NPZ into run_dir for dry-run / smoke testing",
+        help="Generate a 3.0s procedural MOZI demo NPZ into run_dir for dry-run / smoke testing",
     )
     p.add_argument("--recipe", choices=tuple(RECIPES), default=TRAIN_RECIPE)
     p.add_argument(

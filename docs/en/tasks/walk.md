@@ -12,17 +12,17 @@ Run every command from the repository root `mozi_rl/` with the training environm
 
 ```bash
 conda activate mozi_train
-WALK_INPUTS="${MOZI_STANDUP_INPUTS:-$PWD/rl/runs/standup_inputs}"
+WALK_INPUTS="$PWD/rl/runs/walk_inputs"
 ```
 
-The repository ships the released walk policy in `rl/runs/standup_inputs/`, so it is ready to use after cloning:
+The repository ships the released walk policy in `rl/runs/walk_inputs/`, so it is ready to use after cloning:
 
 | File | Content |
 |---|---|
 | `walk.pt` | Released walk checkpoint (actor, critic and optimizer state), used for export and continuation |
 | `walk.onnx` | Original reference export of the same checkpoint, used to check new exports |
 
-The same directory also holds the standup teachers and start pools (see [Standup](standup.md)). Set `MOZI_STANDUP_INPUTS` to use a different directory.
+Walk training, replay and `sim2sim.py` all use the MOZI V1.1 body `model/mjcf/robot_moziv1.1.xml` (total mass 1.111 kg).
 
 Where to run:
 
@@ -144,6 +144,28 @@ python tools/sim2sim.py --policy "$RUN/export_mid/policy.json" --command 0.1 0 0
 | `--steps N` | `250` | Steps per case for the trace replay |
 
 `--export-dir` and `--replay-trace` cannot be used together. Output directories and trace files must be new paths.
+
+### Acceptance suite (CPU)
+
+Before deploying, grade the policy against a fixed specification in native MuJoCo + BAM HD1910M. The suite takes any walk ONNX (bundled or exported) and needs no GPU:
+
+```bash
+python -m rl.tasks.walk.accept "$WALK_INPUTS/walk.onnx" --out rl/runs/accept_walk --workers 8
+python -m rl.tasks.walk.accept --summary rl/runs/accept_walk [other output ...]
+```
+
+It runs 20 graded cases per latency and seed: 8 forward speeds from 0.03 to 0.4 m/s, standing for 20 s, stopping, backward / lateral / turning commands, leg Kp ×0.85 / ×1.5, and lateral / forward kicks while walking. Speeds must track within ±max(0.03 m/s, 20 %), directions within ±30 %, the robot must stand still with both feet down and settle within 2 s of a stop, and any fall fails the case. Seed 0 is the nominal robot; other seeds randomize mass, friction, battery, encoder bias and observation noise.
+
+Each case runs under two latency profiles (the measured `fw1130` board trace, and fixed 12 / 16 / 20 ms) and three ankle-pitch backlash settings (`rigid`, `gap3` = 3° per side, `gap51` = 5° right / 1.5° left). A standing kick test follows. The full run (552 cases) takes about one minute on 8 cores.
+
+| Output | Content |
+|---|---|
+| `<trace\|fixed>_<gap>/report.md` | Pass count, per-case metrics and failure reasons, plus ungraded diagnostics (start / reversal timing, stance knee, arm swing, reversal penalties, 4–12 Hz content) |
+| `<trace\|fixed>_<gap>/cases.jsonl`, `summary.json` | Per-case results and the pass summary |
+| `kick.md` | Trunk pitch / roll peak-to-peak in 2 s windows after a standing kick |
+| `summary.md` | Pass / fall table across all six combinations and speed tracking per case |
+
+Options: `--seeds N` (default 2), `--lats 12,16,20`, `--profiles trace,fixed`, `--gaps rigid,gap3,gap51`, `--kinds speed,stand,...`, `--quick`, `--no-kick`, `--raw` (seed-0 time series under `raw/`). The specification lives in `SPEC` in `rl/tasks/walk/accept/suite.py`.
 
 ## 5. Deploy to the robot
 

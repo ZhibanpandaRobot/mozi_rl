@@ -1,4 +1,4 @@
-"""MOZI V1.0 + BAM STS3215 environment assembler for SuperMimic.
+"""MOZI + BAM HD1910M environment assembler for SuperMimic.
 
 Assembles `ManagerBasedRlEnvCfg` by composing modular components:
 - Asset contract     : `configs/asset_cfg.py` + `robot.py`
@@ -7,7 +7,7 @@ Assembles `ManagerBasedRlEnvCfg` by composing modular components:
 - Rewards            : `configs/reward_cfg.py` + `rewards.py`
 - Training recipes   : `configs/train_cfg.py`
 
-Re-exports `MoziSts3215Bam`, `MoziSts3215BamCfg`, and the DR callbacks for
+Re-exports `MoziHd1910MBam`, `MoziHd1910MBamCfg`, and the DR callbacks for
 backward compatibility with existing scripts and tests.
 """
 
@@ -27,7 +27,7 @@ from mjlab.utils.noise import UniformNoiseCfg as Unoise
 import torch
 
 from .. import robot
-from ..actuator import MoziSts3215Bam, MoziSts3215BamCfg, build_bam_actuator_cfg
+from ..actuator import MoziHd1910MBam, MoziHd1910MBamCfg, build_bam_actuator_cfg
 from ..command import OrderedJointPositionActionCfg, SuperMimicMotionCommandCfg
 from ..configs.randomization_cfg import PROPRIO_NOISE_HALF_WIDTHS
 from ..configs.train_cfg import DEFAULT_RECIPE, SuperMimicRecipe, get_recipe
@@ -46,8 +46,8 @@ from ..representations import (
 from ..rewards import apply_env_rewards
 
 __all__ = [
-    "MoziSts3215Bam",
-    "MoziSts3215BamCfg",
+    "MoziHd1910MBam",
+    "MoziHd1910MBamCfg",
     "gencoord_env_cfg",
     "joint_pos",
     "joint_vel",
@@ -202,7 +202,7 @@ def _sensor_actor_group(
     terms: dict[str, ObservationTermCfg] = {}
     _add_term(terms, "projected_gravity", mdp.projected_gravity, noise_half_widths)
     # Use trunk body-frame angular velocity so real env matches GenCoord WorldModelEnv `w_b`
-    # (`imu` site in robot_moziv1.0.xml is rotated by quat=(0.5,-0.5,-0.5,0.5) relative to trunk).
+    # (`imu` site in robot_moziv1.1.xml is rotated by quat=(0.5,-0.5,-0.5,0.5) relative to trunk).
     _add_term(terms, "base_ang_vel", mdp.base_ang_vel, noise_half_widths)
     _add_term(
         terms,
@@ -251,20 +251,20 @@ def gencoord_env_cfg(
     play: bool = False,
     cyclic: bool = False,
 ) -> ManagerBasedRlEnvCfg:
-    """Build MOZI V1.0 generalized-coordinate SuperMimic environment config."""
+    """Build MOZI generalized-coordinate SuperMimic environment config."""
     rec = get_recipe(recipe) if isinstance(recipe, str) else recipe
     physics_dr = rec.randomization.physics
     reset_dr = rec.randomization.reset
 
     cfg = make_tracking_env_cfg()
 
-    # Flat terrain sized for MOZI V1.0.
+    # Flat terrain sized for MOZI.
     cfg.scene.num_envs = num_envs
     cfg.scene.terrain.terrain_type = "plane"
     cfg.scene.terrain.terrain_generator = None
     cfg.scene.extent = 1.0
 
-    # BAM STS3215 actuator (per-joint nominal Kp split + battery/sag/delay DR).
+    # BAM HD1910M actuator (per-joint nominal Kp split + battery/sag/delay DR).
     has_kp_dr = (
         randomize
         and not play

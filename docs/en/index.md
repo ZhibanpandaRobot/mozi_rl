@@ -1,6 +1,6 @@
 # English documentation
 
-[中文](../zh/索引.md) · [Project README](../../README.md)
+[中文](../zh/索引.md) · [Project README](../../README.md) · [MOZI official website](https://www.zhibanpanda.com/mozi)
 
 - [Installation and tools](tools.md) · [Safety guide](safety.md) · [Model & policy contract](../../model/README.md)
 - Tasks: [dance](tasks/dance.md), [walk](tasks/walk.md), [run](tasks/run.md), [stand-up](tasks/standup.md)

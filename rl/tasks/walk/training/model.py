@@ -4,12 +4,12 @@ from dataclasses import dataclass, fields
 
 import mujoco
 
-from rl.core.actuator import Sts3215Bam, Sts3215BamCfg, sts3215_config
+from rl.core.actuator import Hd1910MBam, Hd1910MBamCfg, hd1910m_config
 from rl.core.ordered_action import OrderedJointPositionActionCfg
 
 from .. import robot
 
-XML = robot.ROOT / "model/mjcf/robot_walk.xml"
+XML = robot.XML
 JOINTS = robot.ACTION_NAMES
 PERM = tuple(range(9, 18)) + tuple(range(9))
 SIGNS = (1, -1, -1, -1, -1, 1, 1, 1, -1) * 2
@@ -18,7 +18,7 @@ POLICY_DT = 0.02
 PERIOD = 0.8
 
 
-class OrderedBam(Sts3215Bam):
+class OrderedBam(Hd1910MBam):
     def edit_spec(self, spec, target_names):
         super().edit_spec(spec, target_names)
         by_name = {act.target: act for act in self._mjs_actuators}
@@ -26,7 +26,7 @@ class OrderedBam(Sts3215Bam):
 
 
 @dataclass(kw_only=True)
-class OrderedBamCfg(Sts3215BamCfg):
+class OrderedBamCfg(Hd1910MBamCfg):
     def build(self, entity, target_ids, target_names):
         return OrderedBam(self, entity, target_ids, target_names)
 
@@ -34,12 +34,12 @@ class OrderedBamCfg(Sts3215BamCfg):
 def servo_actuator(env):
     actuators = [act for act in env.scene["robot"].actuators if isinstance(act, OrderedBam)]
     if len(actuators) != 1:
-        raise ValueError("walk requires exactly one STS3215 actuator group")
+        raise ValueError("walk requires exactly one HD1910M actuator group")
     return actuators[0]
 
 
 def walk_actuator():
-    base = sts3215_config(target_names_expr=(r".*",), delay_min_lag=3, delay_max_lag=6)
+    base = hd1910m_config(target_names_expr=(r".*",), delay_min_lag=3, delay_max_lag=6)
     return OrderedBamCfg(**{f.name: getattr(base, f.name) for f in fields(base) if f.init})
 
 

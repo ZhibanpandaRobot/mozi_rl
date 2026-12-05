@@ -34,16 +34,17 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # Input URDF path.
-URDF_PATH = str(REPO_ROOT / "model/urdf/MOZI-V1.0-1119-1801.SLDASM.urdf")
+URDF_PATH = str(REPO_ROOT / "model/urdf/MOZI_V1.1_1128.SLDASM.urdf")
 
 # Optional mesh directory. Otherwise resolve package URIs, relative paths and sibling meshes.
 MESH_DIR: str | None = None
 
-# Create this directory for the generated XML files.
-OUT_DIR = str(REPO_ROOT / "model/mjcf")
+# Create this directory for the generated XML files. The default keeps conversions out of model/mjcf,
+# whose robot_moziv1.1.xml is the calibrated model used for training.
+OUT_DIR = str(REPO_ROOT / "rl/exports/urdf2xml")
 
 # Output filename. None derives robot_<urdf-name>.xml.
-OUT_NAME: str | None = "robot_moziv1.0.xml"
+OUT_NAME: str | None = None
 
 # Conversion presets
 # "mozi" applies MOZI body and joint names, lateral centering, IMU and foot sites, and six sensors.
@@ -61,8 +62,8 @@ GENERATE_SCENE = True
 
 # Optional physical calibration. None or False preserves the input URDF values.
 # ----------------------------------------------------------------------------
-# Target total mass in kg. Measured real MOZI V1.0 ready-to-walk mass is 1.160 kg (1160 g; raw SolidWorks URDF was 1.14081 kg).
-TARGET_TOTAL_MASS_KG: float | None = 1.16
+# Target total mass in kg. Measured real MOZI V1.1 ready-to-walk mass is 1.111 kg (raw SolidWorks URDF is 1.064 kg).
+TARGET_TOTAL_MASS_KG: float | None = 1.111
 
 # Align the trunk with its lateral plane of symmetry.
 # "auto" finds the midpoint of the paired hips along Y. Without a pair the origin stays in place.
@@ -72,7 +73,7 @@ CENTER_TRUNK_Y: str | bool | float = "auto"
 
 # Read initial joint damping, friction loss and armature from the BAM calibration.
 # Without a BAM file, use URDF dynamics or DEFAULT_JOINT_DYNAMICS.
-BAM_JSON: str | None = str(REPO_ROOT / "bam/1910_hd1910A_sts3215.json")
+BAM_JSON: str | None = str(REPO_ROOT / "bam/hd1910M.json")
 DEFAULT_JOINT_DYNAMICS = {"damping": 0.005, "frictionloss": 0.01, "armature": 0.0018}
 
 # Simulation timestep in seconds.
@@ -84,7 +85,7 @@ TIMESTEP = 0.005
 ZERO_LIMIT_POLICY = "warn_unlimited"
 
 # Optionally replace high-resolution foot collision meshes with fitted boxes while keeping visual meshes.
-# False retains the original robot_moziv2.xml mesh contacts. True selects a flat foot box.
+# False keeps the mesh foot contacts. True selects a flat foot box.
 SIMPLIFY_FOOT_COLLISION = False
 
 # IMU site orientation in wxyz order and the HOME pose for zero and HOME self-collision checks.
@@ -109,7 +110,7 @@ FOOT_LINK_OVERRIDES: dict[str, str] = {}
 # Generic conversion logic
 # ============================================================================
 
-# Joint name aliases across mz1106, mozi_v1 and moziv2 URDFs.
+# Joint name aliases for older CAD URDF exports.
 MOZI_LEGACY_JOINT_MAP = {
     "head1": "head",
     "r-arm-ji": "right_shoulder_pitch",
@@ -131,7 +132,7 @@ MOZI_LEGACY_JOINT_MAP = {
     "l-leg-j4": "left_knee",
     "l-leg-j5": "left_ankle_pitch",
     "l-leg-j6": "left_ankle_roll",
-    # In mozi_v1 the r-leg-1..6 chain begins with hip pitch, roll and yaw.
+    # In older exports the r-leg-1..6 chain begins with hip pitch, roll and yaw.
     "r-arm-1": "right_shoulder_pitch",
     "r-arm-2": "right_shoulder_roll",
     "r-arm-3": "right_elbow",
@@ -321,7 +322,7 @@ def _resolve_mesh_path(filename: str, urdf_path: Path, mesh_dir: Path | None = N
             if f.is_file() and f.name.lower() == target_low:
                 dir_tokens = set(re.findall(r"[a-z0-9]+", f.parent.name.lower()))
                 score = len(urdf_tokens & dir_tokens)
-                # Boost exact stem prefix overlap (e.g. mozi_v1 matches MOZI_V1.0)
+                # Boost directories whose name is part of the URDF stem
                 if f.parent.name.lower() in urdf_path.stem.lower():
                     score += 5
                 matches.append((score, f.resolve()))

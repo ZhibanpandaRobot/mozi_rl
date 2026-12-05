@@ -333,7 +333,7 @@ def test_world_model_env_jvel_lag_reset_and_bptt_grad() -> None:
 
 
 def test_eval_sim2real_profile_and_real_jvel_scenario(tmp_path: Path) -> None:
-    """Verify auto stress profile resolution and real STS3215 jvel/8.4V/yaw scenario."""
+    """Verify auto stress profile resolution and real HD1910M jvel/8.4V/yaw scenario."""
     rec = get_recipe()
     (tmp_path / "manifest.json").write_text(json.dumps({"recipe": rec.to_dict()}))
     fake_onnx = tmp_path / "policy.onnx"

@@ -1,4 +1,4 @@
-"""MOZI V1.0 model loader and MJCF-aligned URDF generator for PyRoki."""
+"""MOZI model loader and MJCF-aligned URDF generator for PyRoki."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ import mujoco
 import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MJCF = REPO_ROOT / "model/mjcf/robot_moziv1.0.xml"
-DEFAULT_SCENE = REPO_ROOT / "model/mjcf/scene_moziv1.0.xml"
+DEFAULT_MJCF = REPO_ROOT / "model/mjcf/robot_moziv1.1.xml"
+DEFAULT_SCENE = REPO_ROOT / "model/mjcf/scene_moziv1.1.xml"
 
 # Exact 19-DOF MJCF tree order (C order, matching rl.tasks.supermimic.robot.TREE_JOINTS).
 MOZIV1_JOINT_NAMES: tuple[str, ...] = (
@@ -135,7 +135,7 @@ class MoziV1Model:
 
 
 def build_aligned_urdf_bytes(mjcf_path: Path = DEFAULT_MJCF) -> bytes:
-    """Translate robot_moziv1.0.xml into an in-memory URDF aligned to < 1e-7 m FK error."""
+    """Translate robot_moziv1.1.xml into an in-memory URDF aligned to < 1e-7 m FK error."""
     mjcf_path = Path(mjcf_path).resolve()
     root = ET.parse(mjcf_path).getroot()
     compiler = root.find("compiler")
@@ -146,7 +146,7 @@ def build_aligned_urdf_bytes(mjcf_path: Path = DEFAULT_MJCF) -> bytes:
         for m in root.findall("./asset/mesh")
         if "name" in m.attrib and "file" in m.attrib
     }
-    urdf_root = ET.Element("robot", name="moziv1.0_aligned")
+    urdf_root = ET.Element("robot", name="moziv1.1_aligned")
 
     def add_body(body_el: ET.Element, parent_name: str | None) -> None:
         bname = body_el.attrib["name"]

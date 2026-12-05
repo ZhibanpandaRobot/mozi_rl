@@ -3,13 +3,14 @@ from dataclasses import dataclass
 import math
 import torch
 from bam.mjlab import BamActuator, BamActuatorCfg
+from . import bam_hd1910m  # noqa: F401  registers the hd1910M actuator key
 
 class MoziBam(BamActuator):
     def initialize(self, mj_model, model, data, device):
         super().initialize(mj_model, model, data, device)
         self.friction_scale = torch.ones_like(self.kp_scale)
         self.initialize_current_monitor()
-        # STS3215 target slew state is not initialized by the BAM mjlab adapter.
+        # HD1910M target slew state is not initialized by the BAM mjlab adapter.
         self._bam_model.actuator.q_target_smooth = torch.zeros_like(self.current)
         self._slew_reset_pending = torch.ones(
             self.current.shape[0], 1, dtype=torch.bool, device=device

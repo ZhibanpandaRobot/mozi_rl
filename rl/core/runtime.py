@@ -44,7 +44,7 @@ def snapshot_sources(destination):
     files = list(root.glob('*.py')) + list(root.glob('*.sh'))
     for package in ('core', 'scripts', 'tasks'):
         files += list((root / package).rglob('*.py')) + list((root / package).rglob('*.sh'))
-    from .sts3215 import JSON
+    from .hd1910m import JSON
     files.append(JSON)
     hashes = {}
     for source in sorted(files):

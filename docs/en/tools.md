@@ -11,7 +11,7 @@ This guide covers environment installation for `mozi_rl` and the complete CLI re
 The project supports **Python 3.12 only**. Using the **`mozi_train` Conda environment** is recommended—it serves training, retargeting, Sim2Sim, and sibling `mozi_runtime` packaging/testing without creating a separate `.venv`:
 
 1. **Conda full environment (recommended)**: `tools/set_up.sh` installs the pinned CUDA PyTorch, mjlab, MuJoCo, MuJoCo Warp, PyRoki / JAX / GVHMR, BAM, and sibling `mozi_runtime` dependencies (`ahrs`, `fastapi`, `httpx`).
-2. **uv base environment (lightweight tooling only)**: Installs only base dependencies locked in `uv.lock`; excludes GPU training, motion retargeting, and verified BAM sources. Keep both environments separate:
+2. **uv base environment (lightweight tooling only)**: Installs only base dependencies locked in `uv.lock`; excludes GPU training and motion retargeting. BAM is not installed by default; the optional `sim` group (`uv sync --group sim`) installs `better-actuator-models` 1.0.2 from PyPI, not the pinned BAM commit verified for training. Keep both environments separate:
    ```bash
    uv venv --python 3.12
    uv sync --locked --no-install-project
@@ -52,7 +52,7 @@ python -m rl.scripts.doctor --require-bam
 | --- | --- | --- |
 | `tools/set_up.sh` | **Primary full-environment installer** (`conda mozi_train`) | CUDA PyTorch, `mjlab`, MuJoCo, MuJoCo Warp, PyRoki/JAX/GVHMR, pinned BAM (`--bam-src`), and sibling `mozi_runtime` runtime deps. |
 | `rl/requirements-training.txt` | **Pinned GPU training dependency list** | Version manifest consumed/verified alongside `set_up.sh`. |
-| `pyproject.toml` + `uv.lock` | **Lightweight base package & dev lockfile** | Base Python 3.12 tooling/CI metadata only; excludes GPU training, GVHMR retargeting, and verified BAM sources. |
+| `pyproject.toml` + `uv.lock` | **Lightweight base package & dev lockfile** | Base Python 3.12 tooling/CI metadata; excludes GPU training and GVHMR retargeting. The optional `sim` group locks `better-actuator-models` 1.0.2 from PyPI, not the pinned BAM commit verified for training. |
 
 ---
 
@@ -62,12 +62,13 @@ python -m rl.scripts.doctor --require-bam
 
 | Tool | Purpose | Input → Output |
 | --- | --- | --- |
-| `python -m rl.scripts.doctor` | Read-only environment & MOZI V1.0 MJCF preflight (`--require-bam`, `--walk-standup`) | Local env → JSON summary (mass, 19 DoF, BAM/CUDA versions) |
+| `python -m rl.scripts.doctor` | Read-only environment & MOZI V1.1 MJCF preflight (`--require-bam`, `--walk-standup`) | Local env → JSON summary (mass, 19 DoF, BAM/CUDA versions) |
 | `tools/set_up.sh` | Install or verify the `mozi_train` Conda environment (incl. `mozi_runtime` deps) | `--bam-src` → Conda environment + activation hooks |
-| `tools/urdf2xml.py` | Convert robot URDF to MuJoCo MJCF with BAM joint dynamics and floor scene | `model/urdf/*.urdf` → `model/mjcf/robot_*.xml` + `scene_*.xml` |
+| `tools/urdf2xml.py` | Convert robot URDF to MuJoCo MJCF with BAM joint dynamics and floor scene | `model/urdf/*.urdf` → `rl/exports/urdf2xml/robot_*.xml` + `scene_*.xml` |
 | `tools/motion_retarget.py` | Multi-format motion retargeting (implemented under `tools/retarget_core/`) | `.mp4`/`.bvh`/`.pkl`/`.npz` → `rl/tasks/supermimic/motion_reference/<name>/` |
 | `tools/train_supermimic.py` | Launch SuperMimic GPU imitation training and ONNX export | `motion_reference/<name>/<name>.npz` → `rl/runs/<name>/<timestamp>/` |
 | `python -m rl.scripts.train --task walk --train` | Walk PPO scratch/continuation training; omit `--train` for checkpoint checks/export | Checkpoint or random initialization → run directory, `checkpoint.pt`, `export/policy.json` |
+| `python -m rl.tasks.walk.accept` | CPU walk acceptance: 20 graded cases × latency profiles × ankle gaps, plus a kick test | Walk ONNX → `report.md`, `summary.md`, `kick.md` |
 | `python -m rl.scripts.train --task standup` | Standup DAgger training, batch evaluation and student export | Teachers, student initialization and pose libraries → `standup.pt`, `standup.onnx` or evaluation JSON |
 | `tools/sim2sim.py` | Native MuJoCo + BAM replay and Sim2Real perturbation stress gate | `policy.json` / `--motion_name` → 3D viewer or JSON reports |
 | `tools/sysid_capture.py` | Offline actuator response comparison using UNO Q capture JSONL | UNO Q `capture_*.jsonl` → residual telemetry |
@@ -103,11 +104,11 @@ Key options: `-n/--env-name` (default `mozi_train`), `--cuda auto|cu128|cu126|cu
 Converts CAD URDF + STL meshes into verified MJCF with BAM joint dynamics (`armature`, `damping`, `frictionloss`), total-mass calibration, and preview scene:
 
 ```bash
-# Rebuild MOZI V1.0 using top-level defaults (model/urdf → model/mjcf, 1.16 kg mass calibration)
+# Rebuild MOZI V1.1 using top-level defaults (model/urdf → rl/exports/urdf2xml, 1.111 kg mass calibration)
 python tools/urdf2xml.py
 
 # Explicit URDF and output directory
-python tools/urdf2xml.py --urdf "$URDF" --out-dir "$OUT" --preset mozi --mass 1.16 --bam-json bam/1910_hd1910A_sts3215.json
+python tools/urdf2xml.py --urdf "$URDF" --out-dir "$OUT" --preset mozi --mass 1.111 --bam-json bam/hd1910M.json
 ```
 
 Key options: `--urdf`, `--mesh-dir`, `--out-dir`, `--out-name`, `--preset mozi|generic` (`generic` preserves third-party joint names), `--floating-base` / `--fixed-base`, `--mass <kg>` / `--no-mass-scale`, `--center-trunk-y auto|false|<m>`, `--bam-json` / `--no-bam-json`, `--no-scene`.
@@ -195,7 +196,7 @@ python tools/sysid_capture.py "$CAPTURE" --gen 2 --steps 120
 ### 7. `python -m rl.scripts.train --task walk` — Walking training, checks and export
 
 ```bash
-WALK_INPUTS="${MOZI_STANDUP_INPUTS:-$PWD/rl/runs/standup_inputs}"
+WALK_INPUTS="$PWD/rl/runs/walk_inputs"
 RUN="rl/runs/walk_$(date +%Y%m%d_%H%M%S)"
 
 # CPU configuration preview / GPU scratch training

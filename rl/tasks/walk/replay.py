@@ -6,7 +6,7 @@ from collections import deque
 import mujoco
 import numpy as np
 
-from tools.sim2sim import BamM6Sts3215Controller
+from tools.sim2sim import BamM6Hd1910MController
 
 from . import robot
 
@@ -31,13 +31,14 @@ class WalkReplay:
             name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[0, 0, 0.05], friction=[1.0, 0.0, 0.0001]
         )
         self.configure_contacts(spec)
+        self.edit_spec(spec)
         for joint in spec.joints:
             if joint.name in robot.KP:
                 joint.solref_friction = [-50000, -200]
                 joint.solimp_friction = [0.99, 0.9999, 0.001, 0.5, 2]
         self.model = spec.compile()
         self.data = mujoco.MjData(self.model)
-        self.motor = BamM6Sts3215Controller(
+        self.motor = BamM6Hd1910MController(
             json.loads(robot.BAM.read_text()),
             list(robot.MODEL_NAMES),
             self.model,
@@ -63,6 +64,9 @@ class WalkReplay:
                 geom.condim = 4
                 geom.priority = 1
                 geom.friction = [0.8, 0.011, 0.0001]
+
+    def edit_spec(self, spec):
+        """Subclass hook: change the MuJoCo spec before it is compiled."""
 
     def reset(self, command):
         self.command = np.asarray(command, dtype=np.float32).copy()

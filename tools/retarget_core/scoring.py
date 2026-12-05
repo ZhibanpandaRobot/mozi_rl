@@ -88,7 +88,7 @@ def evaluate_motion_npz(
     source_meta: dict | None = None,
     self_penetration_tol_m: float = -0.002,
 ) -> dict:
-    """Audit an exported .npz with real MuJoCo meshes & STS3215 BAM inverse dynamics."""
+    """Audit an exported .npz with real MuJoCo meshes & HD1910M BAM inverse dynamics."""
     npz_path = Path(npz_path).resolve()
     with np.load(npz_path, allow_pickle=False) as z:
         fps = float(np.asarray(z["fps"]).reshape(-1)[0])
@@ -261,7 +261,7 @@ def evaluate_motion_npz(
     min_com_margin = float(min(support_margins)) if support_margins else 0.0
     min_foot_clearance = float(foot_clearances.min()) if foot_clearances.size else 0.0
 
-    # 2. MuJoCo inverse-dynamics + STS3215 BAM M6 actuator ceiling & voltage droop audit.
+    # 2. MuJoCo inverse-dynamics + HD1910M BAM M6 actuator ceiling & voltage droop audit.
     inv_data = mujoco.MjData(inv_model)
     inv_qids = [inv_model.joint(name).qposadr[0] for name in joint_names]
     inv_dids = [inv_model.joint(name).dofadr[0] for name in joint_names]
@@ -450,7 +450,7 @@ def evaluate_motion_npz(
     if yaw_scrub_p98 > 1.0:
         red_lines.append(f"支撑脚原地搓地旋转超限 (P98={yaw_scrub_p98:.2f} rad/s > 1.0, 累计 {yaw_scrub_cum_deg:.0f}°)")
     if torque_util_p98 > 0.95:
-        red_lines.append(f"STS3215 逆动力学负载超限 (P98={torque_util_p98 * 100:.0f}% > 95%, 峰值 {peak_joint_torque_nm:.2f} Nm @ {peak_torque_joint})")
+        red_lines.append(f"HD1910M 逆动力学负载超限 (P98={torque_util_p98 * 100:.0f}% > 95%, 峰值 {peak_joint_torque_nm:.2f} Nm @ {peak_torque_joint})")
     if single_com_p90 > 0.035 or max_single_stance_s > 3.80 or (max_single_stance_s > 1.60 and single_com_p90 > 0.028):
         red_lines.append(
             f"单脚支撑倾覆风险过高 (单脚 CoM P90={single_com_p90 * 100:.1f} cm [上限 2.8/3.5cm], 最长连续单脚={max_single_stance_s:.2f}s)"
@@ -494,7 +494,7 @@ def evaluate_motion_npz(
     if friction_req_p98 > 0.62:
         suggestions.append(f"所需地面摩擦系数偏高 (P98 μ={friction_req_p98:.2f} vs 地板 0.80)，真机存在打滑风险，建议适当降速。")
     if torque_util_p98 > 0.88 or torque_sat_ratio > 0.03:
-        suggestions.append(f"STS3215 舵机负载偏高 (P98={torque_util_p98 * 100:.0f}%, 峰值 {peak_joint_torque_nm:.2f} Nm @ {peak_torque_joint})，建议放缓动作 (--speed 0.75~0.85)。")
+        suggestions.append(f"HD1910M 舵机负载偏高 (P98={torque_util_p98 * 100:.0f}%, 峰值 {peak_joint_torque_nm:.2f} Nm @ {peak_torque_joint})，建议放缓动作 (--speed 0.75~0.85)。")
     if max_root_ang_vel > 5.0:
         suggestions.append(f"机身旋转角速度偏快 ({max_root_ang_vel:.1f} rad/s)，建议降速 (--speed 0.75~0.85) 降低原地甩转打滑风险。")
     if min_foot_clearance < 0.008:
@@ -649,7 +649,7 @@ def build_repair_plan(
     if first_cycle_frames is not None and first_cycle_frames >= 4:
         hi_d = min(hi_d, lo_d + int(first_cycle_frames))
     tau_p98 = float(report.get("dynamics", {}).get("torque_utilization_p98", 0.0))
-    # Cap local auto-repair slowdown to 1.15x..1.40x so peak-load frames enter STS3215 safe zone without global slow-mo.
+    # Cap local auto-repair slowdown to 1.15x..1.40x so peak-load frames enter HD1910M safe zone without global slow-mo.
     warp_peak = min(1.40, max(1.15, 1.20 * (max(tau_p98, 0.88) / 0.88)))
     local_slowdown = _dilate_smooth_mask(
         hard_dyn[lo_d:hi_d], radius=max(6, int(round(0.28 * fps))), boost_peak=warp_peak

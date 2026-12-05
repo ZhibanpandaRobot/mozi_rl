@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline real-capture Sim2Real SysID tool for MOZI V1.0.
+"""Offline real-capture Sim2Real SysID tool for MOZI.
 
 Reconstructs lossless 50 Hz trajectories from a board `capture_*.jsonl` recording
 (using SuperMimic's stacked proprio history) and replays the exact recorded motor
@@ -122,7 +122,7 @@ def _open_loop_replay(
             model.geom_solref[g, 1] = solref[1]
 
     kp_vec = np.array(robot.kp_fw_per_tree_joint(kp_legs, kp_others), dtype=np.float64)
-    bam = s2s.BamM6Sts3215Controller(
+    bam = s2s.BamM6Hd1910MController(
         bam_params,
         list(robot.TREE_JOINTS),
         model,
@@ -168,7 +168,7 @@ def _open_loop_replay(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Offline real-capture Sim2Real SysID for MOZI V1.0")
+    p = argparse.ArgumentParser(description="Offline real-capture Sim2Real SysID for MOZI")
     p.add_argument("capture", type=Path, help="Path to capture_*.jsonl from UNO Q")
     p.add_argument("--gen", type=int, default=None, help="Specific motion_generation to analyze")
     p.add_argument("--steps", type=int, default=80, help="Horizon (50 Hz steps) for residual comparison")

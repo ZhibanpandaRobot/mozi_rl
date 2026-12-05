@@ -13,9 +13,9 @@ MOZI is a physical bipedal humanoid robot with 19 motorized servo joints. Incorr
 3. **Support or suspend the robot during initial tests.** Before running any newly trained or modified policy on the ground, verify joint directions, zero offsets, mechanical travel, and gains on a stand or gantry with legs unloaded.
 4. **Verify configuration alignment before every deploy:**
    - Confirm joint names, physical servo IDs, direction signs, and zero offsets match the target robot (`mozi_runtime/docs/en/deployment.md`).
-   - Confirm the actuator profile (`bam/1910_hd1910A_sts3215.json` vs. legacy HD1910) and per-joint RAM gain settings match the physical servos. Never deploy an HD1910 policy onto STS3215 hardware or vice versa.
+   - Confirm the actuator profile (`bam/hd1910M.json` vs. legacy HD1910) and per-joint RAM gain settings match the physical servos. Never deploy an HD1910 policy onto HD1910M hardware or vice versa.
    - Keep clear floor space around the robot and monitor servo temperatures and battery voltage (`2S LiPo`).
-5. **Respect task maturity boundaries.** Historical `standup` and legacy `walk` (HD1910) tasks are **not** validated end-to-end on the current MOZI V1.0 UNO Q runtime. Do not power or run unvalidated tasks without robot-specific soft limits and supervision.
+5. **Respect task maturity boundaries.** Historical `standup` and legacy `walk` (HD1910) tasks are **not** validated end-to-end on the current MOZI V1.1 UNO Q runtime. Do not power or run unvalidated tasks without robot-specific soft limits and supervision.
 
 ---
 

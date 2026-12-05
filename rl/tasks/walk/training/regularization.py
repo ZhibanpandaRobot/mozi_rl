@@ -130,7 +130,7 @@ class soft_limit_excess:
     (rad); value = sum(e) + quad * sum(e^2).  The linear part makes any excursion cost something, the quadratic part
     makes larger ones expensive (small occasional excursions are tolerated).  Targets are NOT clipped at the soft limit
     (--soft-limits bounds them to soft +- 30 deg), so the policy must keep the joints inside by itself.
-    param table: joint_limits.TABLES 的名字（"current" = moziv2）。"""
+    param table: joint_limits.TABLES 的名字（"current" = moziv1.1）。"""
 
     def __init__(self, cfg, env):
         from .joint_limits import soft_rad

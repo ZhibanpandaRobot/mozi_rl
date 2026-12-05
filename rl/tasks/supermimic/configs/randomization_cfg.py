@@ -1,4 +1,4 @@
-"""Pure-Python domain randomization configuration for SuperMimic on MOZI V1.0.
+"""Pure-Python domain randomization configuration for SuperMimic on MOZI.
 
 Single active configuration: edit the field values below directly to adjust or
 disable any DR term (set optional ranges to `None` or booleans to `False`).
@@ -54,13 +54,13 @@ class FootFrictionDrCfg:
 
 @dataclass(frozen=True)
 class SlopDrCfg:
-    """Encoder zero-offset / mechanical clearance DR calibrated to MOZI V1.0 legs.
+    """Encoder zero-offset / mechanical clearance DR calibrated to the MOZI legs.
 
     Single source of truth for both `randomize_knee_ankle_slop()` and
     `SimContext` `EncoderBiasSpec` normalization bounds.
     """
 
-    enabled: bool = True                                          # True: MOZI V1.0 full-body slop/zero DR; False: simple startup bias
+    enabled: bool = True                                          # True: full-body slop/zero DR; False: simple startup bias
     simple_bias_range_rad: tuple[float, float] = (-0.02, 0.02)    # Uniform startup bias range when enabled=False
     default_bias_half_rad: float = 0.045                          # Upper-body & default zero-bias half-width (~+-2.6 deg)
     hip_pitch_shared_range_rad: tuple[float, float] = (-0.055, 0.055)  # Shared L/R pelvis/hip_pitch zero offset (~+-3.2 deg)
@@ -72,8 +72,7 @@ class SlopDrCfg:
     knee_ankle_side_half_rad: float = 0.025                       # Per-side L/R asymmetry added on top of shared slop
     knee_ankle_clamp_rad: tuple[float, float] = (-0.105, 0.095)   # Final clamp bounds for knee & ankle_pitch (-6.0..+5.4 deg)
     ankle_roll_half_rad: float = 0.075                            # Ankle-roll zero-offset half-width (~+-4.3 deg)
-    # Real MOZI V1.0 board measured static standing hip_roll splay L=-0.1135 / R=+0.1059 rad (~+-6.5 deg);
-    # +-0.150 rad (~+-8.6 deg) covers live static splay, spline zero tolerance, and single-leg gear compliance.
+    # +-0.150 rad (~+-8.6 deg) covers static standing splay, spline zero tolerance, and single-leg gear compliance.
     hip_roll_half_rad: float = 0.150                              # Hip-roll zero-offset / splay half-width
     hip_roll_symmetric_prob: float = 0.5                          # Prob. that L/R hip_roll splay is symmetric vs independent
     nominal_prob: float = 0.15                                    # Fraction of envs pinned to near-zero nominal bias
@@ -118,8 +117,8 @@ class PhysicsDrCfg:
     foot_solref_nominal_prob: float = 0.2                                         # Fraction pinned to nominal (0.01, 0.7)
     # Per-axis (x, y, z) trunk CoM offset half-width in meters; covers real +15..18mm forward & +20..25mm higher CoM.
     base_com_range_m: float | tuple[float, float, float] = (0.022, 0.015, 0.025)  # Trunk CoM offset half-width (x, y, z) in meters
-    body_mass_scale_range: tuple[float, float] | None = (0.90, 1.20)              # Whole-body link mass scale range centered on 1.160 kg real hardware
-    # Principal inertia scale DR around 1.160 kg MJCF inertia (covers battery/board peripheral distribution).
+    body_mass_scale_range: tuple[float, float] | None = (0.90, 1.20)              # Whole-body link mass scale range
+    # Principal inertia scale DR around the MJCF inertia (covers battery/board peripheral distribution).
     body_inertia_scale_range: tuple[float, float] | None = (0.80, 2.20)           # Whole-body inertia scale range (None=off)
     body_inertia_nominal_prob: float = 0.2                                        # Fraction pinned to nominal 1.0x inertia
     slop: SlopDrCfg = field(default_factory=SlopDrCfg)                            # Joint encoder zero-offset & mechanical slop DR

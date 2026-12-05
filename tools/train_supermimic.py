@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Short CLI entry for SuperMimic training on MOZI V1.0.
+"""Short CLI entry for SuperMimic training on MOZI.
 
 Usage:
     python tools/train_supermimic.py --motion_name=popping_c01

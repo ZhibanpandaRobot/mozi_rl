@@ -1,11 +1,11 @@
 # Walk training provenance
 
-The walk training port uses the archived HLS1910 moziv2 walk
+The walk training port uses the archived HLS1910 walk
 experiment source (November 2026), including the effective recipe and the
 board v3 latency sequence. The source experiment keeps its original
 attribution.
 
-This port uses the repository STS3215 calibration, explicit action and
+This port uses the repository HD1910M calibration, explicit action and
 observation joint order, and the 63/80-dimensional checkpoint contract. It adds
 resume state, a standalone ONNX exporter and the A–E scratch-training schedule
 proposed in the walk reward and curriculum notes.

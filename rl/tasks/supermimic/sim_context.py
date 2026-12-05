@@ -3,7 +3,7 @@
 Ported and extended from HybridRobotics/supermimic
 (`src/supermimic/sim_context.py`, Apache License 2.0).
 
-Local adaptation for MOZI V1.0 + BAM:
+Local adaptation for MOZI + BAM:
 - Adds `BamContextSpec` to expose per-env BAM actuator DR parameters
   (`vin_tensor`, `vin_drop_gain`, `friction_scale`, `delay_lag`, and optional
   per-joint `kp_scale`) to the world model and critic without leaking privileged

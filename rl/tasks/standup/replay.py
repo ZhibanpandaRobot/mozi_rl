@@ -22,6 +22,7 @@ class RecoveryReplay(WalkReplay):
 
     @staticmethod
     def configure_contacts(spec):
+        assets.add_hull_excludes(spec)
         for geom in spec.geoms:
             if "_collision" in geom.name:
                 geom.condim = 3

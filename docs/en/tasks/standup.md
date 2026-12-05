@@ -4,6 +4,8 @@
 
 Standup trains a student policy with online DAgger. A 63-input, 18-output student learns from the walk policy during locomotion, from the get-up teacher during recovery, and from the stand teacher once the standing phase latches. Both MLP branches are initialized from the standup initialization checkpoint and updated independently.
 
+Standup training, evaluation and replay use the MOZI V1.1 body `model/mjcf/robot_moziv1.1.xml` (total mass 1.111 kg). The four-point start pose is in `rl/tasks/standup/assets/robot_standup.json`; after changing the MJCF, regenerate it with `python -m rl.tasks.standup.calibrate`.
+
 From the repository root, activate the training environment. The repository ships the following inputs in `rl/runs/standup_inputs/`, so training works right after cloning. Set `MOZI_STANDUP_INPUTS` to use another directory with the same filenames.
 
 | Local filename | Content | Experiment source |

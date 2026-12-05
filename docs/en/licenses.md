@@ -2,7 +2,7 @@
 
 [中文](../zh/许可与来源.md) · [Summary ledger](../../THIRD_PARTY_NOTICES.md)
 
-MOZI supports education, research and non-commercial exploration. Original project code and documentation are distributed under the [MIT License](../../LICENSE), which permits commercial use under its terms; the project goal adds no non-commercial condition to that license. Third-party material retains its own terms and rights. Models and other assets require separate provenance and rights checks. The inventory below is **not** a complete transitive dependency license audit or confirmation that all assets may be redistributed.
+Original MOZI project code and documentation are licensed under the [GNU GPL v3](../../LICENSE), copyright © 2026 MOZI contributors. Commercial use and sale are permitted under its terms. When distributing covered software, including modified versions, binaries or software bundled with a robot, distributors must comply with GPLv3, including providing the corresponding source code as required by the license. Private use alone does not require publication of source code. Third-party material retains its own terms and rights. Models and other assets require separate provenance and rights checks. The inventory below is **not** a complete transitive dependency license audit or confirmation that all assets may be redistributed.
 
 ## Third-party code included or adapted in this repository
 
@@ -12,7 +12,7 @@ MOZI supports education, research and non-commercial exploration. Original proje
 | [mjlab_research](https://github.com/HybridRobotics/mjlab_research) | `rl/tasks/supermimic/utils/forward_kinematics.py` adapts its forward-kinematics implementation. | Apache-2.0 per the task notice. Identify the exact source revision and check applicable upstream notices. |
 | PyTorch3D | Rotation conversions in `tools/retarget_core/motion_loader.py` are adapted from PyTorch3D. | Meta copyright and BSD terms are recorded in the file and [license text](../licenses/PyTorch3D-BSD.txt). Confirm the source revision against the retained notice. |
 
-The SuperMimic notice also lists ControlVAE, robotic_world_model and DreamerV3 as **upstream acknowledgements**. Their appearance there alone does not establish which code was copied into this repository; check the relevant upstream history and notices when auditing the adaptations. Retain applicable copyright, license and NOTICE material and mark modifications where required; do not assume the root MIT license replaces upstream terms.
+The SuperMimic notice also lists ControlVAE, robotic_world_model and DreamerV3 as **upstream acknowledgements**. Their appearance there alone does not establish which code was copied into this repository; check the relevant upstream history and notices when auditing the adaptations. Retain applicable copyright, license and NOTICE material and mark modifications where required; do not assume the root GPLv3 license replaces upstream terms.
 
 ## Software installed or used as dependencies
 

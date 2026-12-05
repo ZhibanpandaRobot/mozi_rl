@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MOZI V1.0 Interactive Motion Retargeting Tool (19 DOF incl. head).
+"""MOZI Interactive Motion Retargeting Tool (19 DOF incl. head).
 
 Usage:
     python tools/motion_retarget.py --motion_name=popping_dance --dir=tools/sample_motion
@@ -23,8 +23,8 @@ REPO_ROOT = TOOLS_DIR.parent #mozi_rl
 # ============================================================================
 MOTION_PATH: str = str(TOOLS_DIR / "sample_motion")
 OUT_ROOT: Path = REPO_ROOT / "rl/tasks/supermimic/motion_reference"
-MJCF_PATH: Path = REPO_ROOT / "model/mjcf/robot_moziv1.0.xml"
-SCENE_PATH: Path = REPO_ROOT / "model/mjcf/scene_moziv1.0.xml"
+MJCF_PATH: Path = REPO_ROOT / "model/mjcf/robot_moziv1.1.xml"
+SCENE_PATH: Path = REPO_ROOT / "model/mjcf/scene_moziv1.1.xml"
 
 HEAD_MODE: str = "track"       # "track" | "zero"
 LOOP_MODE: str = "stand"       # "stand" | "cycle" | "none"
@@ -167,7 +167,7 @@ def _print_clip_card(clip_name: str, report: dict, npz_path: Path, mp4_path: Pat
 
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="MOZI V1.0 19-DOF 交互式动作重定向工具（输出至 supermimic/motion_reference/<motion_name>/）",
+        description="MOZI 19-DOF 交互式动作重定向工具（输出至 supermimic/motion_reference/<motion_name>/）",
         epilog="安全提示：.pkl 输入通过 Python pickle 加载，视频模式依赖上游 GVHMR 权重；请仅加载可信来源的动作与权重文件（见 docs/zh/安全指南.md）。",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
@@ -449,7 +449,7 @@ def main() -> int:
         ls = np.maximum(ls, _dilate_dance(m_gen, 0.28, gen_peak))
 
         # Tier 2: Continuous rapid-spin kinematic envelope (omega_torso > 2.25 rad/s or yaw scrub > 0.28 rad/s).
-        # STS3215 max leg speed (3.0 rad/s) requires continuous spin rate <= ~1.5 rad/s to alternate steps cleanly
+        # HD1910M max leg speed (3.0 rad/s) requires continuous spin rate <= ~1.5 rad/s to alternate steps cleanly
         # without foot yaw scrub! Slowing strictly the brief spin window (up to 1.85x) keeps rest of dance at 1.0x!
         hard_spin = (
             (rw > 2.25)

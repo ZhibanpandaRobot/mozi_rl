@@ -1,4 +1,4 @@
-"""OmniRetarget Interaction Mesh & segment-proportional target builder for MOZI V1.0."""
+"""OmniRetarget Interaction Mesh & segment-proportional target builder for MOZI."""
 
 from __future__ import annotations
 
@@ -470,7 +470,7 @@ def _replan_ballistic_jumps(
                 lm_pos["right_foot_sole" if sw == 0 else "left_foot_sole"][t, 2] = 0.0
             continue
 
-        # 1. Exact Froude/Newton flight window around apex beat (1.59 kg MOZI STS3215 hop: 1.8~4.5 cm, 0.12~0.19 s).
+        # 1. Exact Froude/Newton flight window around apex beat (1.59 kg MOZI HD1910M hop: 1.8~4.5 cm, 0.12~0.19 s).
         h_r = float(np.clip(h_raw, 0.018, 0.045))
         n_phys = int(np.clip(round(math.sqrt(8.0 * h_r / g) * fps), 5, max(6, int(round(0.20 * fps)))))
         t_pk = a0 + int(np.argmax(clr))
@@ -893,7 +893,7 @@ def _project_arm_yxx_manifold(
     fps: float,
     sh_in_trunk: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Temporally continuous projection of human (elbow, wrist) onto MOZI V1.0's exact 3-DOF Y-X-X arm manifold."""
+    """Temporally continuous projection of human (elbow, wrist) onto MOZI's exact 3-DOF Y-X-X arm manifold."""
     n = len(t_el)
     if n == 0:
         return t_el.copy(), t_wr.copy()
@@ -1067,7 +1067,7 @@ def _regularize_torso_sagittal_pitch(
 ) -> np.ndarray:
     """De-bias SMPL-X spine3-pelvis backward slant (-8.4 deg) & bound pitch to MOZI's asymmetric sole.
 
-    MOZI V1.0 ankle sits only 2.81 cm ahead of the heel vs 7.16 cm behind the toe. Removing SMPL's anatomical
+    MOZI's ankle sits much closer to the heel than to the toe. Removing SMPL's anatomical
     backward slant and soft-clamping pitch to [-4.5, +14.5] deg keeps dynamic grooves expressive without heel-tipping.
     """
     n = len(torso_rot)
@@ -1079,7 +1079,7 @@ def _regularize_torso_sagittal_pitch(
     roll = np.arctan2(R_loc[:, 2, 1], R_loc[:, 2, 2])
 
     # 1. Partially remove SMPL-X T-pose slant while keeping ~-3.5 deg gentle counterbalance against
-    #    real MOZI V1.0's +15mm forward chest/battery CoM (matches proven popping_dance & gouxiong_duosuomao).
+    #    the robot's forward chest/battery CoM.
     if is_gvhmr:
         pitch = pitch + math.radians(4.20)
 
@@ -1135,7 +1135,7 @@ def build_retarget_targets(
     max_single_stance_s: float = 1.05,
     stand_hold_s: float = 0.96,
 ) -> RetargetTargets:
-    """Reconstruct MOZI V1.0-proportioned targets, loop closure, and Interaction Meshes."""
+    """Reconstruct MOZI-proportioned targets, loop closure, and Interaction Meshes."""
     t_dance = human.num_frames
     frames = compute_body_frames(human)
     rel_head_yaw_ccw = compute_head_yaw_relative(human, frames)
@@ -1173,7 +1173,7 @@ def build_retarget_targets(
         else np.ones((t_dance, 4), dtype=np.float64)
     )
     # Natural low relaxed-side arm directions in torso frame (+fwd, +left, +up) when wrist is occluded (<0.76 2D conf),
-    # avoiding chicken-wing shoulder_roll abduction on MOZI V1.0's Y-X-X arms.
+    # avoiding chicken-wing shoulder_roll abduction on MOZI's Y-X-X arms.
     guard_dirs_local = {
         "right_elbow": unit_vec(np.array([0.32, -0.14, -0.94])),
         "right_wrist_tip": unit_vec(np.array([0.28, 0.16, -0.95])),
@@ -1210,9 +1210,9 @@ def build_retarget_targets(
                 direction = unit_vec(vis_w[:, None] * direction + (1.0 - vis_w)[:, None] * guard_w)
         lm_pos[r_child] = lm_pos[r_parent] + direction * seg_len
 
-    # MOZI V1.0 Y-X-X Arm Kinematic Manifold Projection:
+    # MOZI Y-X-X Arm Kinematic Manifold Projection:
     # 1) De-bias SMPL-X's ~20 deg anatomical glenohumeral-to-ribcage lateral offset when idle/hanging.
-    # 2) Project every frame's (elbow, wrist_tip) onto MOZI V1.0's exact 3-DOF Y-X-X arm FK manifold within
+    # 2) Project every frame's (elbow, wrist_tip) onto MOZI's exact 3-DOF Y-X-X arm FK manifold within
     #    hardware soft limits so arms remain maximally expressive while eliminating 50-95mm unreachable null-space error!
     stand_lm = robot.stand_landmarks
     jn_list = list(robot.joint_names)
@@ -1589,7 +1589,7 @@ def build_retarget_targets(
         foot_angles_by_side[side] = angles
 
     # Asymmetric Inter-Foot & Torso-Foot Stance-Yaw Feasibility Guard (12 alternating iters):
-    # MOZI V1.0's toes extend +7.16cm ahead of the ankle (heels only -2.81cm). Thus outward toe splay (ly - ry > 0)
+    # MOZI's toes extend far ahead of the ankle while the heel is short. Thus outward toe splay (ly - ry > 0)
     # is collision-free up to +36 deg, whereas inward pigeon-toe (ly - ry < 0) crashes the toes past -12 deg!
     r_y_runs = _get_true_runs(contact[:, 0])
     l_y_runs = _get_true_runs(contact[:, 1])
@@ -1705,7 +1705,7 @@ def build_retarget_targets(
 
     # 2) Double-stance hull + hip_roll adduction guard:
     #    Keep CoM inside two-foot support box (lx=16mm, ly=12mm) AND keep trunk lateral offset from the two-foot
-    #    midpoint within MOZI V1.0's physical +-25 deg hip_roll inward adduction corridor (<= max(0.024, 0.5*sep - 0.028))
+    #    midpoint within the physical +-25 deg hip_roll inward adduction corridor (<= max(0.024, 0.5*sep - 0.028))
     #    so double-stance grooves (e.g. jazz_dance) never place target trunk 65mm past the hip_roll hardware wall!
     dbl_w = both_planted.astype(np.float64) * (1.0 - eff_s_tot)
     if np.any(dbl_w > 0.02):
@@ -1747,7 +1747,7 @@ def build_retarget_targets(
         for kk in ("right_knee", "left_knee"):
             lm_pos[kk][:, :2] += 0.45 * pull_total
 
-    # Prevent deep single-leg squats from stalling the real STS3215 supporting knee (0.955 Nm net stall @ 8.1V):
+    # Prevent deep single-leg squats from stalling the real HD1910M supporting knee (0.955 Nm net stall @ 8.1V):
     # keep single-stance trunk height >= home_root_z - 1.2 cm (relaxed smoothly during wide-step transitions).
     single_now = (contact[:, 0] ^ contact[:, 1]).astype(np.float64)
     if np.any(single_now > 0.5):
@@ -1868,7 +1868,7 @@ def build_retarget_targets(
                     continue
                 lm_pos[name_lm][t_i] = (1.0 - w_t) * lm_pos[name_lm][t_i] + w_t * sp["lms"][idx_lm]
 
-    # 2) Exact Law-of-Cosines Sagittal Knee Reconstruction: MOZI V1.0's knee axis is sagittal Y (+X forward bend),
+    # 2) Exact Law-of-Cosines Sagittal Knee Reconstruction: MOZI's knee axis is sagittal Y (+X forward bend),
     #    calibrated to d_home_hf (14.94cm at q_knee=0, NOT the 15.30cm 3D bracket-offset sum) so straight upright
     #    standing keeps exact 0-deg knees while wide lunges & horse squats drive smooth 35-85 deg knee bend!
     l_thigh = float(np.linalg.norm(home["right_hip_roll"] - home["right_knee"]))

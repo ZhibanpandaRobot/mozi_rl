@@ -1,4 +1,4 @@
-"""Single-clip and multi-clip 50 Hz motion library for SuperMimic on MOZI V1.0.
+"""Single-clip and multi-clip 50 Hz motion library for SuperMimic on MOZI.
 
 Supports:
 - A single `.npz` clip (compatible with `mozi-motion-v1` and `mjlab` tracking NPZ).
@@ -313,7 +313,7 @@ def save_procedural_demo_motion(
     kind: str = "squat_wave",
     duration_s: float = 3.0,
 ) -> Path:
-    """Generate a physically consistent 50 Hz MOZI V1.0 NPZ clip via Step 1 FK.
+    """Generate a physically consistent 50 Hz MOZI NPZ clip via Step 1 FK.
 
     Intended for CPU unit tests, `--dry-run`, and GPU smoke verification before
     real mocap datasets are connected.

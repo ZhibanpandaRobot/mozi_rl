@@ -1,4 +1,4 @@
-"""Real-sim domain randomization events for SuperMimic on MOZI V1.0.
+"""Real-sim domain randomization events for SuperMimic on MOZI.
 
 Declarative DR ranges & presets live in `configs/randomization_cfg.py`.
 This module implements the runtime event callbacks (`randomize_bam_kp_scale`,
@@ -15,7 +15,7 @@ from mjlab.managers import EventTermCfg
 from mjlab.managers.scene_entity_config import SceneEntityCfg
 import torch
 
-from rl.core.actuator import Sts3215Bam, randomize_friction
+from rl.core.actuator import Hd1910MBam, randomize_friction
 
 from . import robot
 from .configs.randomization_cfg import FootFrictionDrCfg, PhysicsDrCfg, SlopDrCfg
@@ -37,7 +37,7 @@ def randomize_bam_kp_scale(
     """Per-episode, per-joint BAM Kp multiplier around each joint's nominal Kp."""
     idx = slice(None) if env_ids is None else env_ids
     for act in env.scene["robot"].actuators:
-        if not isinstance(act, Sts3215Bam):
+        if not isinstance(act, Hd1910MBam):
             continue
         dev = act.kp_scale.device
         n_j = len(act.target_names)
@@ -206,7 +206,7 @@ def randomize_knee_ankle_slop(
     hip_roll_symmetric_prob: float = _DEFAULT_SLOP.hip_roll_symmetric_prob,
     nominal_bias_half_rad: float = _DEFAULT_SLOP.nominal_bias_half_rad,
 ) -> None:
-    """Per-episode full-body mechanical zero-offset & clearance DR calibrated to MOZI V1.0."""
+    """Per-episode full-body mechanical zero-offset & clearance DR calibrated to MOZI."""
     del sim_ctx_ranges
     asset = env.scene[asset_cfg.name]
     idx = slice(None) if env_ids is None else env_ids

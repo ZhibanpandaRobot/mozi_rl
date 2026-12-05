@@ -1,4 +1,4 @@
-"""Pure-Python robot asset configuration for SuperMimic on MOZI V1.0.
+"""Pure-Python robot asset configuration for SuperMimic on MOZI.
 
 Single source of truth for paths, 19-DoF Policy A-order / MJCF Tree C-order,
 joint groups, HOME pose, action scale/clip, timing, contact defaults, and
@@ -11,12 +11,12 @@ from pathlib import Path
 
 ROOT: Path = Path(__file__).resolve().parents[4]
 MODEL_DIR: Path = ROOT / "model"
-XML: Path = MODEL_DIR / "mjcf" / "robot_moziv1.0.xml"
-URDF: Path = MODEL_DIR / "urdf" / "MOZI-V1.0-1119-1801.SLDASM.urdf"
+XML: Path = MODEL_DIR / "mjcf" / "robot_moziv1.1.xml"
+URDF: Path = MODEL_DIR / "urdf" / "MOZI_V1.1_1128.SLDASM.urdf"
 MESHES: Path = MODEL_DIR / "meshes"
-BAM_JSON: Path = ROOT / "bam" / "1910_hd1910A_sts3215.json"
+BAM_JSON: Path = ROOT / "bam" / "hd1910M.json"
 
-MODEL_ID: str = "moziv1.0-1119-zero"
+MODEL_ID: str = "moziv1.1-1128"
 HEAD_JOINT: str = "head"
 ROOT_BODY: str = "trunk"
 FOOT_BODIES: tuple[str, str] = ("foot", "foot_2")  # (right, left)
@@ -51,7 +51,7 @@ LEG_JOINTS: tuple[str, ...] = tuple(
 )
 UPPER_BODY_JOINTS: tuple[str, ...] = tuple(j for j in JOINTS if j not in LEG_JOINTS)
 
-# MJCF Tree C-order: 19 hinge joints matching robot_moziv1.0.xml (hip pitch -> roll -> yaw).
+# MJCF Tree C-order: 19 hinge joints matching robot_moziv1.1.xml (hip pitch -> roll -> yaw).
 TREE_JOINTS: tuple[str, ...] = (
     HEAD_JOINT,
     "right_shoulder_pitch",
@@ -139,9 +139,9 @@ CONTACT_SOLREF: tuple[float, float] = (0.01, 0.7)
 SOFT_JOINT_POS_LIMIT_FACTOR: float = 0.95
 DEFAULT_SOFT_LIMIT_MARGIN_DEG: float = 5.0
 
-# Expected joint axes in robot_moziv1.0.xml (MOZI-V1.0-1119-1801 CAD).
+# Expected joint axes in robot_moziv1.1.xml (MOZI_V1.1_1128 CAD).
 EXPECTED_AXES: dict[str, tuple[float, float, float]] = {
-    "head": (0.0, 0.0, -1.0),
+    "head": (0.0, 0.0, 1.0),
     "right_shoulder_pitch": (0.0, 1.0, 0.0),
     "right_shoulder_roll": (1.0, 0.0, 0.0),
     "right_elbow": (1.0, 0.0, 0.0),
@@ -164,7 +164,7 @@ EXPECTED_AXES: dict[str, tuple[float, float, float]] = {
 
 
 def asset_summary() -> dict:
-    """Compact serializable summary of MOZI V1.0 asset settings for `manifest.json`."""
+    """Compact serializable summary of MOZI asset settings for `manifest.json`."""
     return {
         "model_id": MODEL_ID,
         "xml_rel_path": XML.relative_to(ROOT).as_posix(),

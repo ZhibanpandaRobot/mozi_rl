@@ -1,4 +1,4 @@
-"""World-model state representations for SuperMimic on MOZI V1.0.
+"""World-model state representations for SuperMimic on MOZI.
 
 Ported and adapted from HybridRobotics/supermimic
 (`src/supermimic/representations.py`, Apache License 2.0).
@@ -6,7 +6,7 @@ Ported and adapted from HybridRobotics/supermimic
 Phase 1 implements `GenCoordRepresentation` backed by our local differentiable
 `ForwardKinematics` (`utils/forward_kinematics.py`).
 
-Local adaptations for MOZI V1.0:
+Local adaptations for MOZI:
 - Supports `obs_joint_indices` so physics/FK/limits run on all 19 Tree C-order
   joints, while actor proprio & motion goal windows emit exact 19-DoF Policy
   A-order (`head` + 18 body joints via `robot.POLICY_IN_TREE_IDX`).

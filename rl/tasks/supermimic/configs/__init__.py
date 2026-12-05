@@ -2,7 +2,7 @@
 
 Each file holds ONE active configuration — edit values in place:
 - `asset_cfg.py`         : Robot asset paths, 19-DoF joint orders, HOME, action scales, limits & timing.
-- `actuator_cfg.py`      : BAM STS3215 nominal Kp split, voltage/sag, and command latency (`ACTUATOR`).
+- `actuator_cfg.py`      : BAM HD1910M nominal Kp split, voltage/sag, and command latency (`ACTUATOR`).
 - `randomization_cfg.py` : Physics DR, reset perturbations, and deployment DR (`RANDOMIZATION`).
 - `reward_cfg.py`        : Shared tracking reward weights & kernel stds (`REWARD`).
 - `train_cfg.py`         : Active recipe (`TRAIN_CFG`), algorithm & launch defaults (`DEFAULT_TRAIN_LAUNCH`).

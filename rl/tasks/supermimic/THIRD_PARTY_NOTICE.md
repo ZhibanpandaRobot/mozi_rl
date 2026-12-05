@@ -3,7 +3,7 @@
 [中文](../../../docs/zh/动作模仿第三方来源.md)
 
 This directory (`rl/tasks/supermimic/`) ports and adapts algorithms from the
-following Apache-2.0 licensed open-source projects for the MOZI V1.0 humanoid
+following Apache-2.0 licensed open-source projects for the MOZI humanoid
 robot inside `mozi_rl`:
 
 1. **SuperMimic** (`https://github.com/HybridRobotics/supermimic`)
@@ -20,9 +20,9 @@ robot inside `mozi_rl`:
 - Adapted to `mjlab==1.3.0` + Python 3.12 (providing standalone differentiable
   `ForwardKinematics`, external reset sampling shim, and name-ordered action
   mapping).
-- Adapted from Unitree G1 ideal-PD actuators to MOZI V1.0 (`model/`)
+- Adapted from Unitree G1 ideal-PD actuators to MOZI (`model/`)
   with 19 DoF (19 actuated whole-body policy joints in A-order including `head`) and BAM M6
-  `sts3215` actuator dynamics (`bam/1910_hd1910A_sts3215.json`).
+  `hd1910M` actuator dynamics (`bam/hd1910M.json`).
 - Decoupled offline experiment logging (`manifest.json`, TensorBoard, JSONL)
   from mandatory W&B connectivity.
 

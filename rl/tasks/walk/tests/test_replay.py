@@ -22,7 +22,7 @@ class TestWalkReplay(unittest.TestCase):
             env.data.joint(name).qpos[0] += offset
             env.data.joint(name).qvel[0] = -offset
         mujoco.mj_forward(env.model, env.data)
-        # Site quaternion in moziv2 is (0.5,-0.5,-0.5,0.5) relative to the trunk.
+        # Site quaternion in the walk MJCF is (0.5,-0.5,-0.5,0.5) relative to the trunk.
         obs = env.observe()
         np.testing.assert_allclose(obs[:3], [2.0, -3.0, -1.0], atol=1e-6)
         np.testing.assert_allclose(obs[3:6], [0.0, -np.sin(0.3), -np.cos(0.3)], atol=1e-6)

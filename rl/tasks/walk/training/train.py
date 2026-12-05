@@ -84,14 +84,10 @@ def main():
     dump_yaml(args.run_dir / "env.yaml", configuration_snapshot(cfg))
     dump_yaml(args.run_dir / "agent.yaml", configuration_snapshot(agent))
     hashes = snapshot_sources(args.run_dir / "source")
-    meshes = sorted(
-        {
-            XML.parent.parent / "meshes" / mesh.attrib["file"]
-            for mesh in ET.parse(XML).iter("mesh")
-            if "file" in mesh.attrib
-        }
-    )
-    assets = (XML, *meshes, robot.BAM, Path(__file__).with_name("latency_v3_0748_us.txt"))
+    tree = ET.parse(XML)
+    mesh_dir = XML.parent / tree.find("compiler").attrib["meshdir"]
+    meshes = sorted({(mesh_dir / mesh.attrib["file"]).resolve() for mesh in tree.iter("mesh") if "file" in mesh.attrib})
+    assets = (XML, *meshes, robot.BAM, Path(__file__).with_name("latency_fw1130_us.txt"))
     for source in assets:
         rel = source.relative_to(robot.ROOT)
         target = args.run_dir / "source" / rel

@@ -67,7 +67,7 @@ def _compose_hud_frame(
         r_img = Image.fromarray(robot_rgb)
         rd = ImageDraw.Draw(r_img)
         rd.rectangle([8, 8, 232, 30], fill=(16, 20, 28))
-        rd.text((14, 13), "MOZI V1.0 Retarget (19 DOF)", fill=(130, 245, 185))
+        rd.text((14, 13), "MOZI Retarget (19 DOF)", fill=(130, 245, 185))
         body = np.concatenate([source_panel, np.asarray(r_img, dtype=np.uint8)], axis=1)
     else:
         body = robot_rgb
@@ -101,7 +101,7 @@ def _compose_hud_frame(
         )
         draw.text((12, y_bot + 8 + extra_bot // 2), foot_line, fill=(195, 210, 232))
     else:
-        draw.text((14, 15), f"MOZI V1.0 Retarget Preview  |  {clip_name}", fill=(242, 246, 255))
+        draw.text((14, 15), f"MOZI Retarget Preview  |  {clip_name}", fill=(242, 246, 255))
         draw.text((12, y_bot + 8), f"t={t_sec:4.2f}/{total_s:4.2f}s  frame={frame_idx:03d}", fill=(195, 210, 232))
     return np.asarray(canvas, dtype=np.uint8)
 

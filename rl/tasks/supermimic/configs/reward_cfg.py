@@ -1,4 +1,4 @@
-"""Pure-Python tracking reward configuration for SuperMimic on MOZI V1.0.
+"""Pure-Python tracking reward configuration for SuperMimic on MOZI.
 
 Single active configuration: edit the weights and Gaussian kernel stds directly
 on `TrackingRewardCfg`. Shared 1-to-1 between real-env rewards
@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass
 
 @dataclass(frozen=True)
 class TrackingRewardCfg:
-    """Weights and Gaussian kernel widths for MOZI V1.0 tracking reward (edit directly)."""
+    """Weights and Gaussian kernel widths for MOZI tracking reward (edit directly)."""
 
     anchor_pos_weight: float = 0.5
     anchor_pos_std: float = 0.11

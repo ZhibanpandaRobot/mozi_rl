@@ -207,7 +207,7 @@ def build_scenarios(profile: DelayProfile) -> tuple[StressScenario, ...]:
             ),
             StressScenario(
                 name="S5b_real_jvel_8p4v_yaw25",
-                desc=f"Real STS3215 (20ms jvel lag, 0.90x jvel, 8.4V LiPo, +1.2cm CoM, +25deg yaw, {typ:g}ms)",
+                desc=f"Real HD1910M (20ms jvel lag, 0.90x jvel, 8.4V LiPo, +1.2cm CoM, +25deg yaw, {typ:g}ms)",
                 delay_ms=typ,
                 vin=8.4,
                 com_offset_m=(0.012, 0.0, 0.0),

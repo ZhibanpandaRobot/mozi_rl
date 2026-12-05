@@ -1,4 +1,4 @@
-"""Pure-Python SuperMimic training configuration for MOZI V1.0.
+"""Pure-Python SuperMimic training configuration for MOZI.
 
 Single active training configuration combining `ACTUATOR`, `RANDOMIZATION`,
 `REWARD`, `AlgoCfg`, and default CLI launch settings (`TrainLaunchCfg`).
