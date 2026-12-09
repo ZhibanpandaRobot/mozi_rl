@@ -28,17 +28,27 @@ The robot has 19 controllable servo joints and uses a layered Linux + MCU contro
 
 ## Robot demos
 
-| Sideways walking | Fall recovery & stand-up |
+| Walking | Stand-up |
 | :---: | :---: |
-| ![Sideways walking](docs/media/mozi_sidewalk.gif) | ![Fall recovery and stand-up](docs/media/mozi_standup.gif) |
-| MOZI sidestepping smoothly through a narrow gap | MOZI recovering from a fall back to upright stance |
+| ![Walking](docs/media/mozi_walk.gif) | ![Stand-up](docs/media/mozi_standup.gif) |
+| MOZI demonstrating its walking gait | MOZI getting up from the ground |
 
-| ShanShenBu dance imitation | Standing long jump |
+| Running | Standing long jump |
 | :---: | :---: |
-| <img src="docs/media/mozi_shanshenbu.gif" alt="ShanShenBu dance imitation" width="270"> | <img src="docs/media/mozi_long_jump.gif" alt="Standing long jump" width="270"> |
-| MOZI performing the ShanShenBu dance imitation | MOZI leaping across a gap and sticking the landing |
+| <img src="docs/media/mozi_run.gif" alt="Running" width="270"> | <img src="docs/media/mozi_long_jump.gif" alt="Standing long jump" width="270"> |
+| MOZI running at speed | MOZI jumping forward from a standstill |
 
-> **External media & sample motion notice:** Sample motions (`tools/sample_motion/`), retargeted clips (`rl/tasks/supermimic/motion_reference/`), curated run exports (`rl/runs/`), and reference choreography shown in demonstration GIFs are sourced from public datasets or the internet for learning, research, and demonstration only. If any material infringes your rights, please open a [GitHub Issue](.github/ISSUE_TEMPLATE/takedown_request.md) for prompt removal.
+| Side flip | Backflip |
+| :---: | :---: |
+| <img src="docs/media/mozi_side_flip.gif" alt="Side flip" width="270"> | <img src="docs/media/mozi_backflip.gif" alt="Backflip" width="270"> |
+| MOZI performing a side flip | MOZI performing a backflip |
+
+| Horizontal bar hang | Kick |
+| :---: | :---: |
+| <img src="docs/media/mozi_bar_hang.gif" alt="Horizontal bar hang" width="270"> | <img src="docs/media/mozi_leg_kick.gif" alt="Kick" width="270"> |
+| MOZI hanging from a horizontal bar | MOZI demonstrating a kick |
+
+> **External media & sample motion notice:** Sample motions (`tools/sample_motion/`), retargeted clips (`rl/tasks/supermimic/motion_reference/`), and curated run exports (`rl/runs/`) are sourced from public datasets or the internet for learning, research, and demonstration only. If any material infringes your rights, please open a [GitHub Issue](.github/ISSUE_TEMPLATE/takedown_request.md) for prompt removal.
 
 ## Quick start
 
@@ -124,6 +134,8 @@ mozi_rl/
 ## Licensing
 
 Original MOZI project code and documentation are licensed under the [GNU GPL v3](LICENSE), copyright © 2026 MOZI contributors. Commercial use and sale are permitted under its terms. When distributing covered software, including modified versions, binaries or software bundled with a robot, distributors must comply with GPLv3, including providing the corresponding source code as required by the license. Private use alone does not require publication of source code.
+
+**Original 3D models are for non-commercial use only.** Selling model files, commercial manufacturing, paid printing, and selling printed parts or robot kits require prior written permission from the rights holders.
 
 Third-party software, models and other material retain their own licenses or permissions; MOZI does not add restrictions to rights already granted by their respective rights holders. Robot models, motions, media and weights require separate provenance and rights checks. Do not assume an asset can be redistributed or used commercially merely because it is present in this repository. See [licenses and third-party provenance](docs/en/licenses.md) for sources and applicable checks.
 

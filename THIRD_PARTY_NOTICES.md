@@ -5,9 +5,9 @@
 Original MOZI RL code and documentation are distributed under the [GNU GPL v3](LICENSE). Third-party code, external dependencies, research models, and demonstration assets remain subject to their respective upstream terms.
 
 > **External Motion / Video Takedown Notice（外部素材免责与删除说明）:**
-> Sample motion clips (`tools/sample_motion/*.pkl`, `*.bvh`, `*.mp4`), retargeted reference trajectories & previews (`rl/tasks/supermimic/motion_reference/`), curated training exports (`rl/runs/`), and demonstration GIFs (`docs/media/*.gif`) derived from online dance footage are sourced from public datasets or the internet solely for **learning, research, and technical demonstration**. They are **not** covered by the project's GPLv3 license. **If you believe any motion, video, or model asset infringes your copyright or other rights, please open a [GitHub Issue](.github/ISSUE_TEMPLATE/takedown_request.md) and we will remove it promptly upon verification.**
+> Sample motion clips (`tools/sample_motion/*.pkl`, `*.bvh`, `*.mp4`), retargeted reference trajectories & previews (`rl/tasks/supermimic/motion_reference/`), and curated training exports (`rl/runs/`) are sourced from public datasets or the internet solely for **learning, research, and technical demonstration**. These assets and the demonstration GIFs (`docs/media/*.gif`) are **not** covered by the project's GPLv3 license. **If you believe any motion, video, or model asset infringes your copyright or other rights, please open a [GitHub Issue](.github/ISSUE_TEMPLATE/takedown_request.md) and we will remove it promptly upon verification.**
 >
-> 仓库中的示例动作与源视频（`tools/sample_motion/`）、重定向轨迹与预览视频（`rl/tasks/supermimic/motion_reference/`）、精选训练导出产物（`rl/runs/`）以及演示动图（`docs/media/*.gif`）均来源于公开数据集或网络，**仅用于学习、研究与技术展示**，不属于本项目 GPLv3 授权范围。**如有侵权，请通过 [GitHub Issue](.github/ISSUE_TEMPLATE/takedown_request.md) 联系我们，核实后将第一时间删除。**
+> 仓库中的示例动作与源视频（`tools/sample_motion/`）、重定向轨迹与预览视频（`rl/tasks/supermimic/motion_reference/`）、精选训练导出产物（`rl/runs/`）均来源于公开数据集或网络，**仅用于学习、研究与技术展示**。上述资产及演示动图（`docs/media/*.gif`）不属于本项目 GPLv3 授权范围。**如有侵权，请通过 [GitHub Issue](.github/ISSUE_TEMPLATE/takedown_request.md) 联系我们，核实后将第一时间删除。**
 
 ---
 
@@ -36,4 +36,4 @@ Upstream acknowledgements retained from SuperMimic (`rl/tasks/supermimic/THIRD_P
 | `rl/tasks/supermimic/motion_reference/*` | Retargeted 50 Hz `.npz` trajectories & `.mp4` previews | Generated from `tools/sample_motion/` via `tools/motion_retarget.py` | Research & demo only; **contact via GitHub Issue for removal if infringing**. |
 | `rl/runs/*` (curated exports) | Trained SuperMimic ONNX weights, `policy.json`, stress reports | Trained from `motion_reference/` via `tools/train_supermimic.py` | Research & demo only; **contact via GitHub Issue for removal if infringing**. |
 | `docs/media/mozi_pose_*.jpg`, `mozi_assemble.jpg`, `mozi_*.png` | Robot photos & training screenshots | Team-captured hardware photos and simulation plots | Documentation use. |
-| `docs/media/mozi_{shanshenbu,sidewalk,standup,long_jump}.gif` | Robot demonstration GIFs | Team-recorded MOZI demos (dance reference choreography sourced online) | Research & demo only; **contact via GitHub Issue for removal if infringing**. |
+| `docs/media/*.gif` (8 files) | Robot demonstration GIFs | MOZI demonstration GIFs | Research & demo only; **contact via GitHub Issue for removal if infringing**. |
